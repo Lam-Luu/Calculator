@@ -40,10 +40,18 @@ Luôn dò số cuối dãy: `53046` đối chiếu `46` khi dò 2 số và `046`
 
 Lịch đài miền Trung trong `CENTRAL_STATIONS` của `server.py` quy định đài duy nhất được trả về và tự chọn theo ngày. Khi đài này có đủ giải, có thể dò ngay mà không phải chờ đài khác.
 
+## Đá và Chéo
+
+- `45-54 đá 10`: một dòng 20 điểm tiền xác/trả cái, tiền trúng vẫn tính 10 điểm (Miền Trung 5.000.000, Miền Bắc 6.000.000).
+- `45-54-65 chéo 10` (hoặc `cheo 10`): tách ba cặp `45-54`, `54-65`, `45-65` và một dòng Chéo. Bảng Chéo luôn thu 60 điểm tiền xác/trả cái từ đầu; ba dòng cặp không thu thêm ở bảng Đá.
+- Nếu chỉ trúng một cặp, tiền trúng tính 10 điểm ở bảng Đá. Nếu cả ba số cùng xuất hiện trong kết quả của một đài, chỉ tính 30 điểm trúng ở bảng Chéo (Miền Trung 15.000.000, Miền Bắc 18.000.000), không cộng lại ba cặp đá. Không nhân tiền trúng theo số lượt lặp của các số.
+- Nhập trúng tay ở dòng Chéo hoặc chọn đủ ba cặp cũng chỉ tính Chéo một lần. Các dòng đá nhập riêng vẫn độc lập. Điểm quy đổi và điểm trúng được ghi riêng trong chi tiết.
+- Chéo nhận đúng ba số khác nhau, mỗi số hai chữ số. Nhóm thiếu số, lặp số, số dài hoặc vượt giới hạn sẽ có cảnh báo.
+
 ## Kiểm tra
 
 ```powershell
-node --test test.mjs
+node --test tests/central-dd.mjs tests/cheo.mjs
 python -m unittest -v test_server.py
 ```
 
