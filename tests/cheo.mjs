@@ -127,7 +127,7 @@ for (const file of ['../index.html', '../dist/index.html']) {
   });
 
   test(`${file}: invalid cross groups or excessive totals are rejected without losing valid bets`, () => {
-    for (const input of ['45-54 chéo 10', '45-54-65-66 chéo 10', '45-45-65 chéo 10', '045-54-65 chéo 10', '45-54-65 chéo -10', '45-54-65 chéo', '45-54-65 chéo 200000000']) {
+    for (const input of ['45-54 chéo 10', '45-54-65-66-77 chéo 10', '45-45-65 chéo 10', '15-51-20-20 chéo 2', '015-51-20-02 chéo 2', '045-54-65 chéo 10', '45-54-65 chéo -10', '45-54-65 chéo', '45-54-65 chéo 200000000', '15-51-20-02 chéo 100000000']) {
       const data = parse(input + '\n07 lo 2');
       assert.ok(data.warnings.length > 0, input);
       assert.equal(data.entries.length, 1, input);
@@ -139,6 +139,108 @@ for (const file of ['../index.html', '../dist/index.html']) {
     assert.equal(data.sums.cheo, 600000000);
     assert.equal(data.warnings.length, 1);
     assert.ok(parse('45-54-65 acheo 10').warnings.length > 0);
+  });
+
+  test(`${file}: four-number cross charges 12 times the stake in both regions`, () => {
+    for (const region of ['central', 'north']) {
+      for (const input of ['15-51-20-02 chéo 2', '15,51,20,02 CHEO 2', '15 51 20 02CHÉO2']) {
+        const data = parse(input, region);
+        assert.equal(data.warnings.length, 0);
+        assert.equal(data.entries.length, 7);
+        assert.deepEqual(plain(data.entries.slice(0, 6).map(entry => entry.number)),
+          ['15 - 51', '51 - 20', '15 - 20', '15 - 02', '51 - 02', '20 - 02']);
+        assert.equal(data.sums.da, 0);
+        assert.equal(data.sums.cheo, 24);
+        assert.equal(data.entries[6].value, 8);
+        assert.equal(data.entries[6].value, 4 * 2);
+        const result = calculate(data.sums, region);
+        assert.deepEqual(plain(result.cheo), region === 'central'
+          ? { initial: 324_000, payable: 288_000, profit: 36_000 }
+          : { initial: 552_000, payable: 480_000, profit: 72_000 });
+        assert.deepEqual(plain(result.total), plain(result.cheo));
+      }
+    }
+  });
+
+  test(`${file}: all four-number subsets pay 0/2/6/8 points without duplicate wins`, () => {
+    for (const region of ['central', 'north']) {
+      const data = parse('15-51-20-02 chéo 2', region);
+      const numbers = ['15', '51', '20', '02'];
+      const rate = region === 'central' ? 500_000 : 600_000;
+      for (let mask = 0; mask < 16; mask++) {
+        const selected = numbers.filter((_, index) => mask & (1 << index));
+        const counts = detectWins(data.entries, [drawWith(region, selected.concat(selected))], region);
+        const selection = new Map(counts.map((count, index) => [index, count]));
+        const points = [0, 0, 2, 6, 8][selected.length];
+        assert.equal(calculateWinnings(data.entries, selection, region), points * rate, selected.join('-'));
+        assert.equal(counts[6], Number(selected.length === 4));
+        if (selected.length === 4) assert.deepEqual(plain(counts), [0, 0, 0, 0, 0, 0, 1]);
+      }
+      for (const selection of [[0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 5, 6], { 0: 1, 6: 1 }]) {
+        assert.equal(calculateWinnings(data.entries, selection, region), 8 * rate);
+        assert.deepEqual(plain([...resolveWins(data.entries, selection)]), [[6, 1]]);
+      }
+      const mixed = parse('15-51-20-02 chéo 2\n15-51-20 chéo 2\n15-51 đá 2', region);
+      assert.equal(mixed.sums.cheo, 36);
+      assert.equal(mixed.sums.da, 4);
+      assert.equal(calculateWinnings(mixed.entries, mixed.entries.map((_, index) => index), region), 16 * rate);
+    }
+  });
+
+  test(`${file}: four-number UI supports partial/full wins, filtering and region switching`, () => {
+    assert.ok(html.includes('<code>15-51-20-02 chéo 2</code>'));
+    const ui = createUI(html);
+    ui.calculate('15-51-20-02 chéo 2');
+    assert.match(ui.nodes.get('cards').innerHTML, /24 điểm · 1 mục/);
+    assert.match(ui.nodes.get('detail-body').innerHTML, /Trúng: 8 điểm/);
+    ui.win(0, 1);
+    assert.equal(ui.amount('win-total-val'), 1_000_000);
+    ui.win(1, 1);
+    ui.win(2, 1);
+    assert.equal(ui.amount('win-da-val'), 3_000_000);
+    ui.win(6, 1);
+    assert.deepEqual(ui.rows(), [0, 0, 0, 0, 0, 0, 1]);
+    assert.equal(ui.amount('win-da-val'), 0);
+    assert.equal(ui.amount('win-cheo-val'), 4_000_000);
+    ui.filter('cheo');
+    assert.equal(ui.rows().length, 1);
+    ui.filter('da');
+    assert.equal(ui.rows().length, 6);
+    ui.filter('all');
+    ui.switchRegion('north');
+    ui.calculate('15-51-20-02 chéo 2');
+    ui.click('btn-select-all');
+    assert.deepEqual(ui.rows(), [0, 0, 0, 0, 0, 0, 1]);
+    assert.equal(ui.amount('win-cheo-val'), 4_800_000);
+    ui.switchRegion('central');
+    assert.equal(ui.amount('win-cheo-val'), 4_000_000);
+  });
+
+  test(`${file}: automatic four-number matching updates partial wins and preserves manual edits`, async () => {
+    let numbers = ['15', '51', '20'];
+    const ui = createUI(html, { fetch: async url => {
+      const params = Object.fromEntries(new URL(url, 'http://test.local').searchParams);
+      const draw = drawWith(params.region, numbers);
+      return { ok: true, json: async () => ({ ...params, status: 'complete', draws: [draw], expectedStations: [draw.station], fetchedAt: new Date().toISOString() }) };
+    } });
+    ui.nodes.get('auto-enabled').checked = true;
+    await settle();
+    ui.calculate('15-51-20-02 chéo 2');
+    assert.deepEqual(ui.rows(), [1, 1, 1, 0, 0, 0, 0]);
+    assert.equal(ui.amount('win-da-val'), 3_000_000);
+    numbers.push('02');
+    ui.click('draw-check');
+    await settle();
+    assert.deepEqual(ui.rows(), [0, 0, 0, 0, 0, 0, 1]);
+    assert.equal(ui.amount('win-da-val'), 0);
+    assert.equal(ui.amount('win-cheo-val'), 4_000_000);
+    ui.win(0, 1);
+    ui.calculate('15-51-20-02 chéo 2');
+    assert.deepEqual(ui.rows(), [1, 0, 0, 0, 0, 0, 0]);
+    assert.equal(ui.amount('win-total-val'), 1_000_000);
+    ui.click('draw-check');
+    await settle();
+    assert.deepEqual(ui.rows(), [0, 0, 0, 0, 0, 0, 1]);
   });
 
   test(`${file}: UI displays charge points, filters cross rows and excludes double payouts`, () => {

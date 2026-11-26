@@ -264,7 +264,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="actions"><button id="calculate" class="button primary" type="button"><svg aria-hidden="true"><use href="#i-calc"/></svg>Tính Toán</button><button id="clear" class="button secondary" type="button" title="Xóa nội dung và toàn bộ số lần trúng"><svg aria-hidden="true"><use href="#i-trash"/></svg>Xóa Dữ Liệu</button></div>
         <p class="keyboard-hint"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> để tính nhanh</p>
         <div class="status-line" id="status" role="status" aria-live="polite">Sẵn sàng tính toán.</div>
-        <details class="syntax" id="guide"><summary>Hướng dẫn nhập tin nhắn <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Cấu trúc: danh sách số → thể loại → giá trị</p><div class="example"><code>07 lo 30 dd 140</code><span>Một số, nhiều thể loại</span></div><div class="example"><code>88-39-79 dd 10</code><span>Mỗi số nhận 10</span></div><div class="example"><code>45 đầu 10 đuôi 40</code><span>Đầu 10 · Đuôi 40</span></div><div class="example"><code>24-42 da 2</code><span id="stone-example">Cả cặp 2 điểm, trúng tính 2 điểm</span></div><div class="example"><code>45-54-65 chéo 10</code><span>3 cặp · xác 60 điểm · đủ 3 số trúng 30 điểm</span></div><div class="example example-three"><code>091-190 lo 10</code><span>3 chân · mỗi số 10</span></div><div class="aliases"><strong>Đầu đuôi:</strong> dd, đầu đuôi, đầu ... đuôi ...<br><strong>Lô:</strong> lo, lô &nbsp; · &nbsp; <strong>Đá:</strong> da, đá &nbsp; · &nbsp; <strong>Chéo:</strong> cheo, chéo<br>Số 2 chữ số: đầu đuôi, đầu/đuôi, lô, đá. Số từ 3 chữ số trở lên + lo: 3 chân. Điểm thập phân dùng dấu chấm.</div><p id="region-description" class="region-description" aria-live="polite"></p></details>
+        <details class="syntax" id="guide"><summary>Hướng dẫn nhập tin nhắn <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Cấu trúc: danh sách số → thể loại → giá trị</p><div class="example"><code>07 lo 30 dd 140</code><span>Một số, nhiều thể loại</span></div><div class="example"><code>88-39-79 dd 10</code><span>Mỗi số nhận 10</span></div><div class="example"><code>45 đầu 10 đuôi 40</code><span>Đầu 10 · Đuôi 40</span></div><div class="example"><code>24-42 da 2</code><span id="stone-example">Cả cặp 2 điểm, trúng tính 2 điểm</span></div><div class="example"><code>45-54-65 chéo 10</code><span>3 cặp · xác 60 điểm · đủ 3 số trúng 30 điểm</span></div><div class="example"><code>15-51-20-02 chéo 2</code><span>6 cặp · xác 24 điểm · trúng 2/3/4 số: 2/6/8 điểm</span></div><div class="example example-three"><code>091-190 lo 10</code><span>3 chân · mỗi số 10</span></div><div class="aliases"><strong>Đầu đuôi:</strong> dd, đầu đuôi, đầu ... đuôi ...<br><strong>Lô:</strong> lo, lô &nbsp; · &nbsp; <strong>Đá:</strong> da, đá &nbsp; · &nbsp; <strong>Chéo:</strong> cheo, chéo<br>Số 2 chữ số: đầu đuôi, đầu/đuôi, lô, đá. Số từ 3 chữ số trở lên + lo: 3 chân. Điểm thập phân dùng dấu chấm.</div><p id="region-description" class="region-description" aria-live="polite"></p></details>
       </section>
       <section id="results" aria-labelledby="results-heading"><div class="result-heading"><h2 id="results-heading">Kết quả tính toán</h2><span class="result-badge" id="result-badge"><span class="dot"></span>Chưa có dữ liệu</span></div><div id="warnings" class="notice" role="status" hidden></div><div class="cards" id="cards" aria-live="polite" aria-atomic="true"></div><p class="result-footnote"><svg aria-hidden="true"><use href="#i-info"/></svg>Tiền được làm tròn đến đồng tại mỗi thể loại. Tổng cộng bằng tổng các bảng đã làm tròn.</p></section>
     </div>
@@ -531,11 +531,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           const shortNumbers = activeNumbers.filter(number => number.value.length === 2);
           const longNumbers = activeNumbers.filter(number => number.value.length >= 3);
           if (token.category === 'cheo') {
-            if (activeNumbers.length !== 3 || shortNumbers.length !== 3 || new Set(shortNumbers.map(n => n.value)).size !== 3) {
-              warn(token, 'Chéo cần đúng 3 số khác nhau, mỗi số 2 chữ số; ví dụ 45-54-65 chéo 10.');
+            const size = activeNumbers.length;
+            if (![3, 4].includes(size) || shortNumbers.length !== size || new Set(shortNumbers.map(n => n.value)).size !== size) {
+              warn(token, 'Chéo cần 3 hoặc 4 số khác nhau, mỗi số 2 chữ số; ví dụ 15-51-20-02 chéo 2.');
               i += 2; continue;
             }
-            const stakePoints = value * 6;
+            const stakePoints = value * size * (size - 1);
             if ((sums.cheo || 0) + stakePoints > MAX_POINTS) {
               warn(amount, 'Tổng giá trị Chéo vượt giới hạn 1.000.000.000.');
               i += 2; continue;
@@ -545,11 +546,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const crossGroup = entries.length;
             const line = text.slice(0, shortNumbers[0].start).split('\n').length;
             const sourceText = crossNumbers.join('-') + ' chéo ' + value;
-            for (const [a, b] of [[0, 1], [1, 2], [0, 2]]) {
+            const pairs = [[0, 1], [1, 2], [0, 2]];
+            if (size === 4) pairs.push([0, 3], [1, 3], [2, 3]);
+            for (const [a, b] of pairs) {
               entries.push({ number: crossNumbers[a] + ' - ' + crossNumbers[b], category: 'da', value,
                 stakePoints: value * 2, crossGroup, crossNumbers, line, keyword: 'cheo', sourceText });
             }
-            entries.push({ number: crossNumbers.join(' - '), category: 'cheo', value: value * 3,
+            // Full cross pays the input stake once per number: 3x or 4x.
+            entries.push({ number: crossNumbers.join(' - '), category: 'cheo', value: value * size,
               stakePoints, crossGroup, crossNumbers, line, keyword: 'cheo', sourceText });
             i += 2; continue;
           }
@@ -669,8 +673,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         });
         for (const { pairs, parent } of groups.values()) {
           if (parent === null) continue;
-          // Three winning pairs describe the same full cross bet, never four payouts.
-          if (!counts.has(parent) && pairs.length === 3 && pairs.every(index => counts.has(index))) {
+          // All winning pairs represent one full cross win; suppress the pair payouts.
+          const size = entries[parent].crossNumbers.length;
+          const expectedPairs = size * (size - 1) / 2;
+          if (!counts.has(parent) && pairs.length === expectedPairs && pairs.every(index => counts.has(index))) {
             counts.set(parent, Math.min(...pairs.map(index => counts.get(index))));
           }
           if (counts.has(parent)) pairs.forEach(index => counts.delete(index));
@@ -985,7 +991,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           : (current.sums[key] || 0);
         const categoryWin = key === 'da' || key === 'cheo'
           ? `<tr><th scope="row">Tiền trúng</th><td ${key === 'da' ? 'id="win-da-val"' : 'id="win-cheo-val"'}>${moneyHtml(0)}</td></tr>` : '';
-        const crossNote = key === 'cheo' ? '<p class="category-total">Thu đủ 3 cặp từ đầu. Trúng một cặp vào Đá; đủ 3 số chỉ tính trúng Chéo.</p>' : '';
+        const crossNote = key === 'cheo' ? '<p class="category-total">Chéo 3: xác ×6, đủ 3 số trúng ×3. Chéo 4: xác ×12; trúng 2/3/4 số lần lượt ×1/×3/×4 điểm nhập. Đủ số chỉ tính trúng Chéo, không cộng trùng Đá.</p>' : '';
         return `<article class="panel result-card ${key}" aria-label="Bảng ${name}"><div class="card-top"><div class="card-heading"><span class="category-icon"><svg aria-hidden="true"><use href="#${icon}"/></svg></span><h3>${name}</h3></div><span class="category-tag">${tag}</span></div><table class="money-table" aria-label="Kết quả ${name}"><tbody><tr><th scope="row">${prefix} xác</th><td>${moneyHtml(data.initial)}</td></tr><tr><th scope="row">${prefix} phải trả cho cái</th><td>${moneyHtml(data.payable)}</td></tr><tr class="profit"><th scope="row">${prefix} lời</th><td>${moneyHtml(data.profit)}</td></tr>${categoryWin}</tbody></table>${winningHtml}<div class="category-total">${total ? `${numberFormat(count)} mục · 5 thể loại` : `${numberFormat(totalPoints)} ${key === 'dd' ? 'giá trị nhập' : 'điểm'} · ${numberFormat(count)} mục`}</div>${crossNote}</article>`;
       }).join('');
     }
@@ -1136,10 +1142,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       updateManualNote();
       document.querySelectorAll('[data-region]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.region === region)));
       $('region-description').textContent = region === 'north'
-        ? 'Miền Bắc: đá tính gộp theo cặp; chéo 3 số tách thành 3 cặp, thu 6 lần điểm nhập. Số từ 3 chữ số + lo vào bảng 3 chân, thu 20.000 và trả cái 18.000 mỗi điểm.'
-        : 'Miền Trung: đá tính gộp theo cặp; chéo 3 số tách thành 3 cặp, thu 6 lần điểm nhập. Số từ 3 chữ số + lo vào bảng 3 chân, tiền xác 13.500 và trả cái 12.000 mỗi điểm.';
+        ? 'Miền Bắc: chéo 3 thu 6 lần, chéo 4 thu 12 lần điểm nhập; xác 23.000, trả cái 20.000 mỗi điểm. Số từ 3 chữ số + lo vào bảng 3 chân, thu 20.000 và trả cái 18.000 mỗi điểm.'
+        : 'Miền Trung: chéo 3 thu 6 lần, chéo 4 thu 12 lần điểm nhập; xác 13.500, trả cái 12.000 mỗi điểm. Số từ 3 chữ số + lo vào bảng 3 chân, tiền xác 13.500 và trả cái 12.000 mỗi điểm.';
       $('stone-example').textContent = '4 điểm tiền xác · trúng 2 điểm';
-      $('counting-note').textContent = 'Đá 10: xác 20, trúng 10 điểm. Chéo 10: xác 60; đủ 3 số trúng 30 điểm, không cộng trùng Đá.';
+      $('counting-note').textContent = 'Đá 10: xác 20, trúng 10 điểm. Chéo 3 số ×10: xác 60, đủ số trúng 30. Chéo 4 số ×2: xác 24; trúng 2/3/4 số được 2/6/8 điểm, không cộng trùng Đá.';
       renderCards(); renderDetails(); updateWinningsUI(); updateCount();
       const issues = current.warnings, count = current.entries.length;
       $('warnings').hidden = !issues.length;
