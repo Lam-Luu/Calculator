@@ -43,12 +43,14 @@ Lịch đài miền Trung trong `CENTRAL_STATIONS` của `server.py` quy định
 ## Đá và Chéo
 
 - `45-54 đá 10`: một dòng 20 điểm tiền xác/trả cái, tiền trúng vẫn tính 10 điểm (Miền Trung 5.000.000, Miền Bắc 6.000.000).
-- `45-54-65 chéo 10` (hoặc `cheo 10`): tách ba cặp `45-54`, `54-65`, `45-65` và một dòng Chéo. Bảng Chéo luôn thu 60 điểm tiền xác/trả cái từ đầu; ba dòng cặp không thu thêm ở bảng Đá.
+- `45-54-65 chéo 10` (hoặc `cheo 10`): tách ba cặp `45-54`, `54-65`, `45-65` và một dòng Chéo 3. Bảng Chéo 3 luôn thu 60 điểm tiền xác/trả cái từ đầu; ba dòng cặp không thu thêm ở bảng Đá.
 - Nếu chỉ trúng một cặp, tiền trúng tính 10 điểm ở bảng Đá. Nếu cả ba số cùng xuất hiện trong kết quả của một đài, chỉ tính 30 điểm trúng ở bảng Chéo (Miền Trung 15.000.000, Miền Bắc 18.000.000), không cộng lại ba cặp đá. Không nhân tiền trúng theo số lượt lặp của các số.
-- `15-51-20-02 chéo 2`: chéo 4 tách sáu cặp và một dòng Chéo, thu 24 điểm xác/trả cái. Miền Trung: xác 24 × 13.500 = 324.000, trả cái 24 × 12.000 = 288.000. Miền Bắc: xác 24 × 23.000 = 552.000, trả cái 24 × 20.000 = 480.000.
-- Chéo 4 trúng 2 số được 2 điểm; trúng 3 số được 6 điểm ở bảng Đá; đủ 4 số được 4 × 2 = 8 điểm ở bảng Chéo, không cộng trùng các cặp Đá. Tổng quát với điểm nhập N: xác 12N, trúng 2/3/4 số được N/3N/4N điểm. Mỗi điểm trúng: Miền Trung 500.000, Miền Bắc 600.000. Chỉ ghép số trong cùng một đài, không nhân theo số lượt lặp.
+- `15-51-20-02 chéo 2`: bảng Chéo 4 riêng thu 24 điểm xác/trả cái. Sáu cặp Đá và bốn bộ ba Chéo 3 xuất hiện trong chi tiết để nhập trúng, không thu thêm xác. Miền Trung: xác 24 × 13.500 = 324.000, trả cái 24 × 12.000 = 288.000. Miền Bắc: xác 24 × 23.000 = 552.000, trả cái 24 × 20.000 = 480.000.
+- Chéo 4 trúng 2 số được 2 điểm ở Đá; trúng 3 số được 6 điểm ở Chéo 3 và tắt Đá cùng bộ; đủ 4 số được 8 điểm ở Chéo 4 và tắt cả Chéo 3, Đá cùng bộ. Tổng quát với điểm nhập N: xác 12N, trúng 2/3/4 số được N/3N/4N điểm. Mỗi điểm trúng: Miền Trung 500.000, Miền Bắc 600.000. Ví dụ trên trả lần lượt 1.000.000 / 3.000.000 / 4.000.000 ở miền Trung, 1.200.000 / 3.600.000 / 4.800.000 ở miền Bắc. Mỗi trường hợp tính riêng, không cộng dồn. Chỉ ghép số trong cùng một đài, không nhân theo số lượt lặp.
 - Nhập trúng tay ở dòng Chéo hoặc chọn đủ các cặp (ba cặp với chéo 3, sáu cặp với chéo 4) cũng chỉ tính Chéo một lần. Các dòng đá nhập riêng vẫn độc lập. Điểm quy đổi và điểm trúng được ghi riêng trong chi tiết.
 - Chéo nhận 3 hoặc 4 số khác nhau, mỗi số hai chữ số. Nhóm thiếu số, thừa số, lặp số, số dài hoặc vượt giới hạn sẽ có cảnh báo.
+- Từ khóa nhận lỗi dấu và một số lỗi gõ phổ biến: `chéoo`, `chéu`, `cheeo`, `đáa`, `lôo`, `đầu đui`. Bộ nhận dạng chỉ sửa từ khóa đã biết; giữ nguyên số đánh và số điểm, không đoán từ lạ.
+- Trên điện thoại, các ô kết quả và bảng tổng hai miền chuyển thành một cột; bảng chi tiết cuộn ngang trong khung, không làm tràn chiều rộng trang.
 
 ## Kiểm tra
 

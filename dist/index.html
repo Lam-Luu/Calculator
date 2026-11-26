@@ -217,6 +217,51 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .combined-note{font-size:11px;line-height:1.7;color:var(--muted);margin:0;padding:13px 26px}
     @media(max-width:1180px){.combined-table th,.combined-table td{padding:16px 14px}.combined-table td{font-size:15px}.combined-table tfoot td{font-size:18px}}
     @media(max-width:760px){.combined-heading{padding:20px}.combined-heading h2{font-size:16px}.combined-heading .category-tag{display:none}.combined-table{min-width:790px}.combined-note{padding:12px 20px;font-size:10px}}
+
+    /* Keep narrow screens sized to the viewport; tables scroll within their own panels. */
+    .auto-panel,.combined-panel,.details-panel,.combined-scroll,.table-scroll{min-width:0;max-width:100%}
+    .auto-meta,.auto-status,.auto-manual-note,.table-footer,.combined-note{overflow-wrap:anywhere}
+    .draws{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+    .draw-card,.draw-table{min-width:0;max-width:100%}.draw-table{table-layout:fixed}.draw-table td{overflow-wrap:anywhere}
+    .type-chip.cheo4:before{background:#b65b42}
+    @media(max-width:760px){
+      .header-inner,.card-top,.details-title-group,.detail-actions{flex-wrap:wrap}
+      .card-heading{min-width:0}.result-card h3{overflow-wrap:anywhere}
+      .auto-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .auto-buttons{min-width:0}.auto-buttons .button{height:auto;white-space:normal}
+      .example{flex-wrap:wrap}.example code{white-space:normal;overflow-wrap:anywhere}.example span{text-align:left}
+    }
+    @media(max-width:580px){
+      .auto-fields{grid-template-columns:minmax(0,1fr)}
+      .cards{grid-template-columns:minmax(0,1fr)}
+      .result-card:not(.total) .money-table tr{flex-direction:row;gap:12px;align-items:baseline;margin:0}
+      .result-card:not(.total) .money-table th{font-size:12px;flex:1;min-width:0}
+      .result-card:not(.total) .money-table td{text-align:right;font-size:19px;min-width:0;max-width:65%}
+      .result-card:not(.total) .money-table .profit td{font-size:21px}
+      .result-card h3{font-size:15px}.category-total{font-size:12px;line-height:1.6}.category-tag{font-size:10px}
+      .result-card.three{border-bottom:0}
+      .region-bar{flex-wrap:wrap}.region-options{max-width:100%}
+      .tabs{justify-content:flex-start;gap:6px}.filter{min-height:38px;font-size:12px}
+      .details-title-group{align-items:center}.entry-badge{overflow-wrap:anywhere}
+      .winning-box-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+      .winning-sub-box+.winning-sub-box{border-left:0;border-top:1px solid #ffffff26;padding:14px 0 0}
+      .winning-sub-title{font-size:12px}.winning-sub-val{font-size:25px}.winning-sub-status{font-size:11px}
+      .combined-table{min-width:0;display:block}.combined-table thead{display:none}
+      .combined-table tbody,.combined-table tfoot{display:block}
+      .combined-table tr{display:block;padding:16px;border-bottom:1px solid var(--line)}
+      .combined-table th,.combined-table td{display:flex;align-items:baseline;justify-content:space-between;gap:12px;white-space:normal;padding:6px 0;border:0;font-size:16px;text-align:right;overflow-wrap:anywhere}
+      .combined-table th{flex-wrap:wrap;text-align:left;font-size:14px;padding-bottom:10px}
+      .combined-table th small{margin:0}
+      .combined-table td:before{content:attr(data-label);font-size:12px;font-weight:400;text-align:left;flex:1}
+      .combined-table td .currency{flex-shrink:0}
+      .combined-table tfoot th,.combined-table tfoot td{padding:6px 0;font-size:17px}
+      .combined-table tfoot tr{border:0}
+      .footer-sign{flex-wrap:wrap}.header-inner{height:auto;min-height:65px;padding-top:8px;padding-bottom:8px;gap:8px 16px}
+    }
+    @media(max-width:480px){
+      .cards .total{padding:22px 20px 16px}
+      .total .money-table th,.total .money-table .profit th{font-size:11px}
+    }
   </style>
 </head>
 <body>
@@ -264,7 +309,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="actions"><button id="calculate" class="button primary" type="button"><svg aria-hidden="true"><use href="#i-calc"/></svg>Tính Toán</button><button id="clear" class="button secondary" type="button" title="Xóa nội dung và toàn bộ số lần trúng"><svg aria-hidden="true"><use href="#i-trash"/></svg>Xóa Dữ Liệu</button></div>
         <p class="keyboard-hint"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> để tính nhanh</p>
         <div class="status-line" id="status" role="status" aria-live="polite">Sẵn sàng tính toán.</div>
-        <details class="syntax" id="guide"><summary>Hướng dẫn nhập tin nhắn <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Cấu trúc: danh sách số → thể loại → giá trị</p><div class="example"><code>07 lo 30 dd 140</code><span>Một số, nhiều thể loại</span></div><div class="example"><code>88-39-79 dd 10</code><span>Mỗi số nhận 10</span></div><div class="example"><code>45 đầu 10 đuôi 40</code><span>Đầu 10 · Đuôi 40</span></div><div class="example"><code>24-42 da 2</code><span id="stone-example">Cả cặp 2 điểm, trúng tính 2 điểm</span></div><div class="example"><code>45-54-65 chéo 10</code><span>3 cặp · xác 60 điểm · đủ 3 số trúng 30 điểm</span></div><div class="example"><code>15-51-20-02 chéo 2</code><span>6 cặp · xác 24 điểm · trúng 2/3/4 số: 2/6/8 điểm</span></div><div class="example example-three"><code>091-190 lo 10</code><span>3 chân · mỗi số 10</span></div><div class="aliases"><strong>Đầu đuôi:</strong> dd, đầu đuôi, đầu ... đuôi ...<br><strong>Lô:</strong> lo, lô &nbsp; · &nbsp; <strong>Đá:</strong> da, đá &nbsp; · &nbsp; <strong>Chéo:</strong> cheo, chéo<br>Số 2 chữ số: đầu đuôi, đầu/đuôi, lô, đá. Số từ 3 chữ số trở lên + lo: 3 chân. Điểm thập phân dùng dấu chấm.</div><p id="region-description" class="region-description" aria-live="polite"></p></details>
+        <details class="syntax" id="guide"><summary>Hướng dẫn nhập tin nhắn <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Cấu trúc: danh sách số → thể loại → giá trị</p><div class="example"><code>07 lo 30 dd 140</code><span>Một số, nhiều thể loại</span></div><div class="example"><code>88-39-79 dd 10</code><span>Mỗi số nhận 10</span></div><div class="example"><code>45 đầu 10 đuôi 40</code><span>Đầu 10 · Đuôi 40</span></div><div class="example"><code>24-42 da 2</code><span id="stone-example">Cả cặp 2 điểm, trúng tính 2 điểm</span></div><div class="example"><code>45-54-65 chéo 10</code><span>3 cặp · xác 60 điểm · đủ 3 số trúng 30 điểm</span></div><div class="example"><code>15-51-20-02 chéo 2</code><span>Xác 24 điểm · trúng 2: Đá · 3: Chéo 3 · 4: Chéo 4</span></div><div class="example example-three"><code>091-190 lo 10</code><span>3 chân · mỗi số 10</span></div><div class="aliases"><strong>Đầu đuôi:</strong> dd, đầu đuôi, đầu ... đuôi ...<br><strong>Lô:</strong> lo, lô &nbsp; · &nbsp; <strong>Đá:</strong> da, đá &nbsp; · &nbsp; <strong>Chéo:</strong> cheo, chéo<br>Số 2 chữ số: đầu đuôi, đầu/đuôi, lô, đá. Số từ 3 chữ số trở lên + lo: 3 chân. Điểm thập phân dùng dấu chấm. Nhận lỗi dấu và lỗi gõ từ khóa như chéoo, chéu, đáa, lôo, đầu đui; số và điểm được giữ nguyên.</div><p id="region-description" class="region-description" aria-live="polite"></p></details>
       </section>
       <section id="results" aria-labelledby="results-heading"><div class="result-heading"><h2 id="results-heading">Kết quả tính toán</h2><span class="result-badge" id="result-badge"><span class="dot"></span>Chưa có dữ liệu</span></div><div id="warnings" class="notice" role="status" hidden></div><div class="cards" id="cards" aria-live="polite" aria-atomic="true"></div><p class="result-footnote"><svg aria-hidden="true"><use href="#i-info"/></svg>Tiền được làm tròn đến đồng tại mỗi thể loại. Tổng cộng bằng tổng các bảng đã làm tròn.</p></section>
     </div>
@@ -292,7 +337,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <button class="filter" data-filter="dd" aria-pressed="false">Đầu đuôi</button>
             <button class="filter" data-filter="lo" aria-pressed="false">Lô</button>
             <button class="filter" data-filter="da" aria-pressed="false">Đá</button>
-            <button class="filter" data-filter="cheo" aria-pressed="false">Chéo</button>
+            <button class="filter" data-filter="cheo" aria-pressed="false">Chéo 3</button>
+            <button class="filter" data-filter="cheo4" aria-pressed="false">Chéo 4</button>
             <button class="filter" data-filter="three" aria-pressed="false">3 chân</button>
           </div>
         </div>
@@ -325,7 +371,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     'use strict';
     const Calculator = (() => {
       const SAMPLE = '04 dd 60--20 dd 30-10 dd 20--50 dd 30--90 dd 70--01 dd 20---52 dd 30--07 lo 30 - 70 lo 15- 05 lo 10 -- 04 lo 3 ----24-42 da 2';
-      const names = { dd: 'Đầu đuôi', lo: 'Lô', da: 'Đá', cheo: 'Chéo', three: '3 chân' };
+      const names = { dd: 'Đầu đuôi', lo: 'Lô', da: 'Đá', cheo: 'Chéo 3', cheo4: 'Chéo 4', three: '3 chân' };
       const NORTH_SAMPLE = '05 lo 10 dd 10 -- 05-50 đá 10';
       const regions = Object.freeze({
         central: Object.freeze({ name: 'Miền Trung', initial: { dd: 2000 / 1.2, lo: 13500, da: 13500, three: 13500 }, payable: { dd: 1420, lo: 13000, da: 12000, three: 12000 } }),
@@ -340,6 +386,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return regions[region];
       };
       const MAX_POINTS = 1e9;
+      // Only correct known keyword spellings. Numbers, stakes and unknown words stay untouched.
+      const keywordAliases = {
+        dd: 'dd', 'dau duoi': 'dd', 'dau dui': 'dd', 'dau duoii': 'dd', 'ddau dduoi': 'dd',
+        dau: 'dau', dauu: 'dau', ddau: 'dau', daau: 'dau',
+        duoi: 'duoi', dui: 'duoi', duoii: 'duoi', dduoi: 'duoi', duooi: 'duoi',
+        lo: 'lo', loo: 'lo', looo: 'lo', llo: 'lo',
+        da: 'da', daa: 'da', daaa: 'da', dda: 'da',
+        cheo: 'cheo', cheoo: 'cheo', cheooo: 'cheo', cheu: 'cheo', cheeo: 'cheo', ceho: 'cheo', choe: 'cheo',
+        cheos: 'cheo', cheof: 'cheo', cheor: 'cheo', cheox: 'cheo', cheoj: 'cheo'
+      };
+      const letterVariants = {
+        a: '[aàáạảãâầấậẩẫăằắặẳẵ]', e: '[eèéẹẻẽêềếệểễ]',
+        i: '[iìíịỉĩ]', o: '[oòóọỏõôồốộổỗơờớợởỡ]',
+        u: '[uùúụủũưừứựửữ]', y: '[yỳýỵỷỹ]', d: '[dđ]'
+      };
+      const keywordPattern = Object.keys(keywordAliases).sort((a, b) => b.length - a.length)
+        .map(word => [...word].map(letter => letter === ' ' ? '\\s+' : letterVariants[letter] || letter).join('')).join('|');
       function parse(input, region = 'central') {
         getRegion(region);
         const text = String(input).normalize('NFC');
@@ -347,14 +410,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const sums = { dd: 0, lo: 0, da: 0, three: 0 };
         if (text.length > 100000) return { entries, sums, warnings: [{line: 1, fragment: '', message: 'Tin nhắn vượt quá 100.000 ký tự.'}] };
         // Allow digits beside keywords, but keep letters/marks out of word boundaries.
-        const lexer = /(?<![\p{L}\p{M}_])(?:đầu\s+đuôi|đầu\s+đui|dau\s+duoi|dau\s+dui|dd|đầu|dau|đuôi|duoi|đui|dui|lô|lo|đá|da|chéo|cheo)(?![\p{L}\p{M}_])|\d+(?:\.\d+)?|[\s,;:|\-–—]+|[^\s\d,;:|\-–—]+/giu;
+        const lexer = new RegExp('(?<![\\p{L}\\p{M}_])(?:' + keywordPattern + ')(?![\\p{L}\\p{M}_])|\\d+(?:\\.\\d+)?|[\\s,;:|\\-–—]+|[^\\s\\d,;:|\\-–—]+', 'giu');
         let match;
         while ((match = lexer.exec(text))) {
           const value = match[0];
           if (/^[\s,;:|\-–—]+$/u.test(value)) continue;
           const plain = value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ');
-          const aliases = { dd: 'dd', 'dau duoi': 'dd', 'dau dui': 'dd', dau: 'dau', duoi: 'duoi', dui: 'duoi', lo: 'lo', da: 'da', cheo: 'cheo' };
-          const category = Object.hasOwn(aliases, plain) ? aliases[plain] : undefined;
+          const category = Object.hasOwn(keywordAliases, plain) ? keywordAliases[plain] : undefined;
           tokens.push({ type: category ? 'key' : /^\d+(?:\.\d+)?$/.test(value) ? 'number' : 'unknown', category, value, start: match.index, end: lexer.lastIndex });
         }
         const warn = (token, message) => warnings.push({ line: text.slice(0, token.start).split('\n').length, fragment: token.value.slice(0, 45), message });
@@ -537,11 +599,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               i += 2; continue;
             }
             const stakePoints = value * size * (size - 1);
-            if ((sums.cheo || 0) + stakePoints > MAX_POINTS) {
+            const category = size === 4 ? 'cheo4' : 'cheo';
+            if ((sums[category] || 0) + stakePoints > MAX_POINTS) {
               warn(amount, 'Tổng giá trị Chéo vượt giới hạn 1.000.000.000.');
               i += 2; continue;
             }
-            sums.cheo = (sums.cheo || 0) + stakePoints;
+            sums[category] = (sums[category] || 0) + stakePoints;
             const crossNumbers = shortNumbers.map(n => n.value);
             const crossGroup = entries.length;
             const line = text.slice(0, shortNumbers[0].start).split('\n').length;
@@ -553,8 +616,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 stakePoints: value * 2, crossGroup, crossNumbers, line, keyword: 'cheo', sourceText });
             }
             // Full cross pays the input stake once per number: 3x or 4x.
-            entries.push({ number: crossNumbers.join(' - '), category: 'cheo', value: value * size,
+            entries.push({ number: crossNumbers.join(' - '), category, value: value * size,
               stakePoints, crossGroup, crossNumbers, line, keyword: 'cheo', sourceText });
+            // These rows receive a three-number win from this four-number bet; no extra charge.
+            if (size === 4) {
+              for (let omitted = 0; omitted < size; omitted++) {
+                const winNumbers = crossNumbers.filter((_, index) => index !== omitted);
+                entries.push({ number: winNumbers.join(' - '), category: 'cheo', value: value * 3,
+                  stakePoints: 0, crossGroup, crossNumbers, winNumbers, line, keyword: 'cheo', sourceText });
+              }
+            }
             i += 2; continue;
           }
           if (longNumbers.length && token.category !== 'lo') {
@@ -600,10 +671,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function calculate(sums, region = 'central') {
         const rules = getRegion(region);
         const result = {};
-        for (const category of ['lo', 'da', 'cheo', 'three']) {
-          if (category === 'cheo' && !Object.hasOwn(sums, 'cheo')) continue;
+        for (const category of ['lo', 'da', 'cheo', 'cheo4', 'three']) {
+          if (category.startsWith('cheo') && !Object.hasOwn(sums, category)) continue;
           const value = sums[category] || 0;
-          const rateKey = category === 'cheo' ? 'da' : category;
+          const rateKey = category.startsWith('cheo') ? 'da' : category;
           const initial = Math.round(value * rules.initial[rateKey]);
           const payable = Math.round(value * rules.payable[rateKey]);
           result[category] = { initial, payable, profit: initial - payable };
@@ -637,7 +708,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         result.dd = { initial: initialDd, payable: payableDd, profit: initialDd - payableDd };
 
-        result.total = ['dd', 'lo', 'da', 'cheo', 'three'].reduce((total, key) => {
+        result.total = ['dd', 'lo', 'da', 'cheo', 'cheo4', 'three'].reduce((total, key) => {
           for (const field of ['initial', 'payable', 'profit']) total[field] += result[key]?.[field] || 0;
           return total;
         }, { initial: 0, payable: 0, profit: 0 });
@@ -645,7 +716,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       function getWinAmount(entry, region = 'central', times = 1) {
         const rates = winningRates[region] || winningRates.central;
-        const rate = rates[entry.category === 'cheo' ? 'da' : entry.category] || 0;
+        const rate = rates[entry.category.startsWith('cheo') ? 'da' : entry.category] || 0;
         const count = Number(times) || 0;
         return Math.round(entry.value * rate * count);
       }
@@ -666,12 +737,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const groups = new Map();
         entries.forEach((entry, index) => {
           if (entry.crossGroup === undefined) return;
-          if (!groups.has(entry.crossGroup)) groups.set(entry.crossGroup, { pairs: [], parent: null });
+          if (!groups.has(entry.crossGroup)) groups.set(entry.crossGroup, { pairs: [], triples: [], parent: null });
           const group = groups.get(entry.crossGroup);
-          if (entry.category === 'cheo') group.parent = index;
+          if (entry.winNumbers) group.triples.push(index);
+          else if (entry.category.startsWith('cheo')) group.parent = index;
           else group.pairs.push(index);
         });
-        for (const { pairs, parent } of groups.values()) {
+        for (const { pairs, triples, parent } of groups.values()) {
           if (parent === null) continue;
           // All winning pairs represent one full cross win; suppress the pair payouts.
           const size = entries[parent].crossNumbers.length;
@@ -679,7 +751,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           if (!counts.has(parent) && pairs.length === expectedPairs && pairs.every(index => counts.has(index))) {
             counts.set(parent, Math.min(...pairs.map(index => counts.get(index))));
           }
-          if (counts.has(parent)) pairs.forEach(index => counts.delete(index));
+          if (counts.has(parent)) {
+            [...pairs, ...triples].forEach(index => counts.delete(index));
+            continue;
+          }
+          for (const triple of triples) {
+            const numbers = entries[triple].winNumbers;
+            const matchingPairs = pairs.filter(index => entries[index].number.split(/\s*-\s*/).every(number => numbers.includes(number)));
+            if (!counts.has(triple) && matchingPairs.length === 3 && matchingPairs.every(index => counts.has(index))) {
+              counts.set(triple, Math.min(...matchingPairs.map(index => counts.get(index))));
+            }
+            if (counts.has(triple)) {
+              pairs.forEach(index => counts.delete(index));
+              triples.filter(index => index !== triple).forEach(index => counts.delete(index));
+              break;
+            }
+          }
         }
         return counts;
       }
@@ -715,9 +802,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               const numbers = entry.subType === 'dau' ? draw.prizes[region === 'north' ? '7' : '8'] : draw.prizes.DB;
               return total + countSuffix(numbers, entry.number);
             }
-            if (entry.category === 'da' || entry.category === 'cheo') {
+            if (entry.category === 'da' || entry.category.startsWith('cheo')) {
               const fullCross = entry.crossNumbers?.every(number => countSuffix(all, number) > 0);
-              if (entry.category === 'cheo') return total + Number(fullCross);
+              const hitCount = entry.crossNumbers?.filter(number => countSuffix(all, number) > 0).length || 0;
+              if (entry.winNumbers) return total + Number(hitCount === 3 && entry.winNumbers.every(number => countSuffix(all, number) > 0));
+              if (entry.category.startsWith('cheo')) return total + Number(fullCross);
+              if (entry.crossNumbers?.length === 4 && hitCount >= 3) return total;
               if (fullCross) return total;
               const pair = entry.number.split(/\s*-\s*/);
               if (pair.length < 2 || pair.some(number => !/^[0-9]{2}$/.test(number))) return total;
@@ -966,7 +1056,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     function renderCards() {
       const results = Calculator.calculate(current.sums, region);
-      const settings = [ ['total', 'Tổng cộng chung', 'TỔNG QUAN', 'i-sum'], ['dd', 'Đầu đuôi', 'DD', 'i-arrows'], ['lo', 'Lô', 'LÔ', 'i-grid'], ['da', 'Đá', 'ĐÁ', 'i-link'], ['cheo', 'Chéo', 'CHÉO', 'i-link'], ['three', '3 chân', '3+', 'i-grid'] ];
+      const settings = [ ['total', 'Tổng cộng chung', 'TỔNG QUAN', 'i-sum'], ['dd', 'Đầu đuôi', 'DD', 'i-arrows'], ['lo', 'Lô', 'LÔ', 'i-grid'], ['da', 'Đá', 'ĐÁ', 'i-link'], ['cheo', 'Chéo 3', 'CHÉO 3', 'i-link'], ['cheo4', 'Chéo 4', 'CHÉO 4', 'i-link'], ['three', '3 chân', '3+', 'i-grid'] ];
       $('cards').innerHTML = settings.map(([key, name, tag, icon]) => {
         const data = results[key] || { initial: 0, payable: 0, profit: 0 }, total = key === 'total', prefix = total ? 'Tổng tiền' : 'Tiền';
         const count = total ? current.entries.length : current.entries.filter(entry => entry.category === key).length;
@@ -989,10 +1079,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const totalPoints = key === 'dd'
           ? ((current.sums.dd || 0) + (current.sums.dau || 0) + (current.sums.duoi || 0))
           : (current.sums[key] || 0);
-        const categoryWin = key === 'da' || key === 'cheo'
-          ? `<tr><th scope="row">Tiền trúng</th><td ${key === 'da' ? 'id="win-da-val"' : 'id="win-cheo-val"'}>${moneyHtml(0)}</td></tr>` : '';
-        const crossNote = key === 'cheo' ? '<p class="category-total">Chéo 3: xác ×6, đủ 3 số trúng ×3. Chéo 4: xác ×12; trúng 2/3/4 số lần lượt ×1/×3/×4 điểm nhập. Đủ số chỉ tính trúng Chéo, không cộng trùng Đá.</p>' : '';
-        return `<article class="panel result-card ${key}" aria-label="Bảng ${name}"><div class="card-top"><div class="card-heading"><span class="category-icon"><svg aria-hidden="true"><use href="#${icon}"/></svg></span><h3>${name}</h3></div><span class="category-tag">${tag}</span></div><table class="money-table" aria-label="Kết quả ${name}"><tbody><tr><th scope="row">${prefix} xác</th><td>${moneyHtml(data.initial)}</td></tr><tr><th scope="row">${prefix} phải trả cho cái</th><td>${moneyHtml(data.payable)}</td></tr><tr class="profit"><th scope="row">${prefix} lời</th><td>${moneyHtml(data.profit)}</td></tr>${categoryWin}</tbody></table>${winningHtml}<div class="category-total">${total ? `${numberFormat(count)} mục · 5 thể loại` : `${numberFormat(totalPoints)} ${key === 'dd' ? 'giá trị nhập' : 'điểm'} · ${numberFormat(count)} mục`}</div>${crossNote}</article>`;
+        const categoryWin = key === 'da' || key.startsWith('cheo')
+          ? `<tr><th scope="row">Tiền trúng</th><td ${key === 'da' ? 'id="win-da-val"' : key === 'cheo4' ? 'id="win-cheo4-val"' : 'id="win-cheo-val"'}>${moneyHtml(0)}</td></tr>` : '';
+        const crossNote = key === 'cheo' ? '<p class="category-total">Xác ×6, đủ 3 số trúng ×3 điểm nhập. Nhận cả chéo 4 trúng 3 số; chỉ tính tiền trúng, không thu thêm xác và không cộng trùng Đá.</p>' : key === 'cheo4' ? '<p class="category-total">Xác ×12. Trúng 2 số vào Đá (×1), 3 số vào Chéo 3 (×3), đủ 4 số vào Chéo 4 (×4) và tắt trúng Chéo 3, Đá cùng bộ.</p>' : '';
+        return `<article class="panel result-card ${key}" aria-label="Bảng ${name}"><div class="card-top"><div class="card-heading"><span class="category-icon"><svg aria-hidden="true"><use href="#${icon}"/></svg></span><h3>${name}</h3></div><span class="category-tag">${tag}</span></div><table class="money-table" aria-label="Kết quả ${name}"><tbody><tr><th scope="row">${prefix} xác</th><td>${moneyHtml(data.initial)}</td></tr><tr><th scope="row">${prefix} phải trả cho cái</th><td>${moneyHtml(data.payable)}</td></tr><tr class="profit"><th scope="row">${prefix} lời</th><td>${moneyHtml(data.profit)}</td></tr>${categoryWin}</tbody></table>${winningHtml}<div class="category-total">${total ? `${numberFormat(count)} mục · 6 thể loại` : `${numberFormat(totalPoints)} ${key === 'dd' ? 'giá trị nhập' : 'điểm'} · ${numberFormat(count)} mục`}</div>${crossNote}</article>`;
       }).join('');
     }
     function updateWinningsUI() {
@@ -1000,12 +1090,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const payable = results.total.payable;
       const totalWin = Calculator.calculateWinnings(current.entries, winCounts, region);
       const effectiveWins = Calculator.resolveWins(current.entries, winCounts);
-      for (const category of ['da', 'cheo']) {
+      for (const category of ['da', 'cheo', 'cheo4']) {
         let amount = 0;
         for (const [index, times] of effectiveWins) {
           if (current.entries[index].category === category) amount += Calculator.getWinAmount(current.entries[index], region, times);
         }
-        $(category === 'da' ? 'win-da-val' : 'win-cheo-val').innerHTML = moneyHtml(amount);
+        $(category === 'da' ? 'win-da-val' : category === 'cheo4' ? 'win-cheo4-val' : 'win-cheo-val').innerHTML = moneyHtml(amount);
       }
       const net = totalWin - payable;
       let wonItems = 0;
@@ -1063,10 +1153,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function renderCombinedSummary() {
       const fields = ['initial', 'payable', 'profit', 'winnings', 'net'];
       const total = { initial: 0, payable: 0, profit: 0, winnings: 0, net: 0 };
+      const fieldLabels = { initial: 'Tiền xác', payable: 'Trả cái', profit: 'Tiền lời', winnings: 'Tiền trúng', net: 'Kết quả' };
       const cells = summary => fields.map(field => {
         const value = summary[field];
         const tone = field === 'net' ? ` class="combined-net ${value > 0 ? 'positive' : value < 0 ? 'negative' : ''}"` : '';
-        return `<td${tone}>${moneyHtml(value)}</td>`;
+        return `<td${tone} data-label="${fieldLabels[field]}">${moneyHtml(value)}</td>`;
       }).join('');
       $('combined-body').innerHTML = ['central', 'north'].map(key => {
         const summary = regionalData[key].summary;
@@ -1097,7 +1188,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           `<td class="col-win"><input type="number" min="0" max="999" class="win-input ${isWon ? 'has-win' : ''}" data-index="${entry.rawIndex}" value="${times > 0 ? times : ''}" placeholder="0" aria-label="Số lần trúng ${escapeHtml(entry.number)} ${labelText}" title="${autoState.manual.has(entry.rawIndex) ? 'Giữ số lần trúng đã sửa tay' : autoState.automatic.has(entry.rawIndex) ? 'Số lần trúng được dò tự động' : 'Nhập số lần trúng'}">${autoState.manual.has(entry.rawIndex) ? '<span class="manual-note">chỉnh tay</span>' : ''}</td>` +
           `<td><span class="number-chip">${escapeHtml(entry.number)}</span></td>` +
           `<td><span class="type-chip ${entry.category}">${labelText}</span></td>` +
-          `<td class="col-val">${numberFormat(entry.stakePoints ?? entry.value)}${entry.stakePoints !== undefined ? `<small class="point-note">Trúng: ${numberFormat(entry.value)} điểm${entry.category === 'da' && entry.crossGroup !== undefined ? ' · Xác ở Chéo' : ''}</small>` : ''}</td>` +
+          `<td class="col-val">${numberFormat(entry.stakePoints ?? entry.value)}${entry.stakePoints !== undefined ? `<small class="point-note">Trúng: ${numberFormat(entry.value)} điểm${entry.crossGroup !== undefined && (entry.category === 'da' || entry.winNumbers) ? ' · Xác ở ' + (entry.crossNumbers.length === 4 ? 'Chéo 4' : 'Chéo 3') : ''}</small>` : ''}</td>` +
           `<td class="win-cell ${isWon ? 'win-active' : ''}">${isWon ? moneyHtml(winAmount) + multText : '<span style="color:#cbd5e1">—</span>'}</td>` +
           `<td class="col-source"><span class="source-text">${escapeHtml(entry.sourceText || (entry.number + ' ' + (entry.keyword || entry.category) + ' ' + entry.value))}</span></td>` +
         `</tr>`;
@@ -1145,7 +1236,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         ? 'Miền Bắc: chéo 3 thu 6 lần, chéo 4 thu 12 lần điểm nhập; xác 23.000, trả cái 20.000 mỗi điểm. Số từ 3 chữ số + lo vào bảng 3 chân, thu 20.000 và trả cái 18.000 mỗi điểm.'
         : 'Miền Trung: chéo 3 thu 6 lần, chéo 4 thu 12 lần điểm nhập; xác 13.500, trả cái 12.000 mỗi điểm. Số từ 3 chữ số + lo vào bảng 3 chân, tiền xác 13.500 và trả cái 12.000 mỗi điểm.';
       $('stone-example').textContent = '4 điểm tiền xác · trúng 2 điểm';
-      $('counting-note').textContent = 'Đá 10: xác 20, trúng 10 điểm. Chéo 3 số ×10: xác 60, đủ số trúng 30. Chéo 4 số ×2: xác 24; trúng 2/3/4 số được 2/6/8 điểm, không cộng trùng Đá.';
+      $('counting-note').textContent = 'Đá 10: xác 20, trúng 10 điểm. Chéo 3 số ×10: xác 60, đủ số trúng 30. Chéo 4 số ×2: xác 24; trúng 2 số vào Đá (2 điểm), 3 số vào Chéo 3 (6 điểm), đủ 4 số vào Chéo 4 (8 điểm), tắt trúng Chéo 3 và Đá cùng bộ.';
       renderCards(); renderDetails(); updateWinningsUI(); updateCount();
       const issues = current.warnings, count = current.entries.length;
       $('warnings').hidden = !issues.length;
@@ -1178,7 +1269,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             // A manual cross edit overrides automatic matching for its entire group.
             autoState.manual.add(index);
             autoState.automatic.delete(index);
-            if (index !== idx && (edited.category === 'cheo' || entry.category === 'cheo')) winCounts.delete(index);
+            if (index !== idx && (edited.category.startsWith('cheo') || entry.category.startsWith('cheo'))) winCounts.delete(index);
           });
           const resolved = Calculator.resolveWins(current.entries, winCounts);
           winCounts.clear();

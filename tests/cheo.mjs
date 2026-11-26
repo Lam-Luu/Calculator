@@ -26,7 +26,7 @@ function createUI(html, extra = {}) {
   });
   const nodes = new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(match => [match[1], element()]));
   const regions = ['central', 'north'].map(region => element({ region }));
-  const filters = ['all', 'dd', 'lo', 'da', 'cheo', 'three'].map(filter => element({ filter }));
+  const filters = ['all', 'dd', 'lo', 'da', 'cheo', 'cheo4', 'three'].map(filter => element({ filter }));
   const document = {
     getElementById(id) { assert.ok(nodes.has(id), 'Missing element: ' + id); return nodes.get(id); },
     querySelectorAll(selector) { return selector === '[data-region]' ? regions : filters; },
@@ -56,6 +56,31 @@ for (const file of ['../index.html', '../dist/index.html']) {
   const context = vm.createContext({});
   vm.runInContext(html.match(/<script id="calculator-engine">([\s\S]*?)<\/script>/)[1] + '\nthis.engine = Calculator;', context);
   const { parse, calculate, getWinAmount, calculateWinnings, detectWins, resolveWins } = context.engine;
+
+  test(`${file}: known Vietnamese keyword typos match canonical bets without changing numbers or stakes`, () => {
+    for (const region of ['central', 'north']) {
+      for (const [variants, canonical] of [
+        [['chéoo', 'chéu', 'CHÉOO', 'chẽo', 'cheeo', 'ceho', 'choe', 'cheos'], 'chéo'],
+        [['đáa', 'daa', 'đà', 'dda'], 'đá'], [['lôo', 'loo', 'lỗ', 'llo'], 'lo'],
+        [['đầu đui', 'dầu đuối', 'ddau dduoi'], 'dd'],
+        [['đầuu', 'ddau'], 'đầu'], [['đuôii', 'duooi'], 'đuôi']
+      ]) {
+        const numbers = canonical === 'chéo' ? '00-01-02-03' : canonical === 'đá' ? '00-01' : '00';
+        for (const variant of variants) {
+          const expected = parse(`${numbers} ${canonical} 0.5`, region);
+          const actual = parse(`${numbers} ${variant} 0.5`, region);
+          assert.equal(actual.warnings.length, 0, variant);
+          assert.deepEqual(plain(actual.sums), plain(expected.sums), variant);
+          assert.deepEqual(plain(actual.entries.map(e => [e.number, e.category, e.value])), plain(expected.entries.map(e => [e.number, e.category, e.value])), variant);
+        }
+      }
+      for (const text of ['00-01-02 acheo 2', '00 love 2', '00 solo 2', '00-01 đáa -2', '00-01-02 chéoo -2']) {
+        const data = parse(text, region);
+        assert.equal(data.entries.length, 0, text);
+        assert.ok(data.warnings.length, text);
+      }
+    }
+  });
 
   test(`${file}: ordinary stone displays 20 charge points and retains 10 winning points`, () => {
     for (const region of ['central', 'north']) {
@@ -146,18 +171,19 @@ for (const file of ['../index.html', '../dist/index.html']) {
       for (const input of ['15-51-20-02 chéo 2', '15,51,20,02 CHEO 2', '15 51 20 02CHÉO2']) {
         const data = parse(input, region);
         assert.equal(data.warnings.length, 0);
-        assert.equal(data.entries.length, 7);
+        assert.equal(data.entries.length, 11);
         assert.deepEqual(plain(data.entries.slice(0, 6).map(entry => entry.number)),
           ['15 - 51', '51 - 20', '15 - 20', '15 - 02', '51 - 02', '20 - 02']);
         assert.equal(data.sums.da, 0);
-        assert.equal(data.sums.cheo, 24);
+        assert.equal(data.sums.cheo4, 24);
+        assert.equal(data.sums.cheo || 0, 0);
         assert.equal(data.entries[6].value, 8);
         assert.equal(data.entries[6].value, 4 * 2);
         const result = calculate(data.sums, region);
-        assert.deepEqual(plain(result.cheo), region === 'central'
+        assert.deepEqual(plain(result.cheo4), region === 'central'
           ? { initial: 324_000, payable: 288_000, profit: 36_000 }
           : { initial: 552_000, payable: 480_000, profit: 72_000 });
-        assert.deepEqual(plain(result.total), plain(result.cheo));
+        assert.deepEqual(plain(result.total), plain(result.cheo4));
       }
     }
   });
@@ -173,15 +199,21 @@ for (const file of ['../index.html', '../dist/index.html']) {
         const selection = new Map(counts.map((count, index) => [index, count]));
         const points = [0, 0, 2, 6, 8][selected.length];
         assert.equal(calculateWinnings(data.entries, selection, region), points * rate, selected.join('-'));
+        const wins = [...resolveWins(data.entries, selection)];
+        assert.equal(wins.length, points ? 1 : 0);
+        if (points) assert.equal(data.entries[wins[0][0]].category, ['da', 'cheo', 'cheo4'][selected.length - 2]);
         assert.equal(counts[6], Number(selected.length === 4));
-        if (selected.length === 4) assert.deepEqual(plain(counts), [0, 0, 0, 0, 0, 0, 1]);
+        if (selected.length === 4) assert.deepEqual(plain(counts), [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]);
+        const winners = [...resolveWins(data.entries, selection)].map(([index]) => data.entries[index].category);
+        assert.deepEqual(plain(winners), selected.length < 2 ? [] : [selected.length === 4 ? 'cheo4' : selected.length === 3 ? 'cheo' : 'da']);
       }
       for (const selection of [[0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 5, 6], { 0: 1, 6: 1 }]) {
         assert.equal(calculateWinnings(data.entries, selection, region), 8 * rate);
         assert.deepEqual(plain([...resolveWins(data.entries, selection)]), [[6, 1]]);
       }
       const mixed = parse('15-51-20-02 chéo 2\n15-51-20 chéo 2\n15-51 đá 2', region);
-      assert.equal(mixed.sums.cheo, 36);
+      assert.equal(mixed.sums.cheo, 12);
+      assert.equal(mixed.sums.cheo4, 24);
       assert.equal(mixed.sums.da, 4);
       assert.equal(calculateWinnings(mixed.entries, mixed.entries.map((_, index) => index), region), 16 * rate);
     }
@@ -197,12 +229,17 @@ for (const file of ['../index.html', '../dist/index.html']) {
     assert.equal(ui.amount('win-total-val'), 1_000_000);
     ui.win(1, 1);
     ui.win(2, 1);
-    assert.equal(ui.amount('win-da-val'), 3_000_000);
-    ui.win(6, 1);
-    assert.deepEqual(ui.rows(), [0, 0, 0, 0, 0, 0, 1]);
     assert.equal(ui.amount('win-da-val'), 0);
-    assert.equal(ui.amount('win-cheo-val'), 4_000_000);
+    assert.equal(ui.amount('win-cheo-val'), 3_000_000);
+    assert.equal(ui.amount('win-cheo4-val'), 0);
+    ui.win(6, 1);
+    assert.deepEqual(ui.rows(), [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]);
+    assert.equal(ui.amount('win-da-val'), 0);
+    assert.equal(ui.amount('win-cheo-val'), 0);
+    assert.equal(ui.amount('win-cheo4-val'), 4_000_000);
     ui.filter('cheo');
+    assert.equal(ui.rows().length, 4);
+    ui.filter('cheo4');
     assert.equal(ui.rows().length, 1);
     ui.filter('da');
     assert.equal(ui.rows().length, 6);
@@ -210,10 +247,10 @@ for (const file of ['../index.html', '../dist/index.html']) {
     ui.switchRegion('north');
     ui.calculate('15-51-20-02 chéo 2');
     ui.click('btn-select-all');
-    assert.deepEqual(ui.rows(), [0, 0, 0, 0, 0, 0, 1]);
-    assert.equal(ui.amount('win-cheo-val'), 4_800_000);
+    assert.deepEqual(ui.rows(), [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]);
+    assert.equal(ui.amount('win-cheo4-val'), 4_800_000);
     ui.switchRegion('central');
-    assert.equal(ui.amount('win-cheo-val'), 4_000_000);
+    assert.equal(ui.amount('win-cheo4-val'), 4_000_000);
   });
 
   test(`${file}: automatic four-number matching updates partial wins and preserves manual edits`, async () => {
@@ -226,27 +263,31 @@ for (const file of ['../index.html', '../dist/index.html']) {
     ui.nodes.get('auto-enabled').checked = true;
     await settle();
     ui.calculate('15-51-20-02 chéo 2');
-    assert.deepEqual(ui.rows(), [1, 1, 1, 0, 0, 0, 0]);
-    assert.equal(ui.amount('win-da-val'), 3_000_000);
+    assert.deepEqual(ui.rows(), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]);
+    assert.equal(ui.amount('win-da-val'), 0);
+    assert.equal(ui.amount('win-cheo-val'), 3_000_000);
+    assert.equal(ui.amount('win-cheo4-val'), 0);
     numbers.push('02');
     ui.click('draw-check');
     await settle();
-    assert.deepEqual(ui.rows(), [0, 0, 0, 0, 0, 0, 1]);
+    assert.deepEqual(ui.rows(), [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]);
     assert.equal(ui.amount('win-da-val'), 0);
-    assert.equal(ui.amount('win-cheo-val'), 4_000_000);
+    assert.equal(ui.amount('win-cheo-val'), 0);
+    assert.equal(ui.amount('win-cheo4-val'), 4_000_000);
     ui.win(0, 1);
     ui.calculate('15-51-20-02 chéo 2');
-    assert.deepEqual(ui.rows(), [1, 0, 0, 0, 0, 0, 0]);
+    assert.deepEqual(ui.rows(), [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
     assert.equal(ui.amount('win-total-val'), 1_000_000);
     ui.click('draw-check');
     await settle();
-    assert.deepEqual(ui.rows(), [0, 0, 0, 0, 0, 0, 1]);
+    assert.deepEqual(ui.rows(), [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]);
   });
 
   test(`${file}: UI displays charge points, filters cross rows and excludes double payouts`, () => {
     const ui = createUI(html);
     ui.calculate('45-54-65 chéo 10\n45-54 đá 10');
-    assert.match(ui.nodes.get('cards').innerHTML, /aria-label="Bảng Chéo"/);
+    assert.match(ui.nodes.get('cards').innerHTML, /aria-label="Bảng Chéo 3"/);
+    assert.match(ui.nodes.get('cards').innerHTML, /aria-label="Bảng Chéo 4"/);
     assert.match(ui.nodes.get('cards').innerHTML, /60 điểm · 1 mục/);
     assert.match(ui.nodes.get('detail-body').innerHTML, /class="col-val">60<small/);
     assert.match(ui.nodes.get('detail-body').innerHTML, /Trúng: 30 điểm/);
