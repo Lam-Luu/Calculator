@@ -262,6 +262,59 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .cards .total{padding:22px 20px 16px}
       .total .money-table th,.total .money-table .profit th{font-size:11px}
     }
+    /* Regional overview and one expandable group for category details. */
+    .cards{display:block;padding:0;border:0;background:transparent;overflow:visible}
+    .summary-panel{padding:24px;background:#fff;border:1px solid #dbe5df;border-radius:16px;min-width:0;overflow:hidden}
+    .summary-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+    .summary-heading h3{margin:0;font-size:23px;font-weight:700;color:#203d35;letter-spacing:-.4px}
+    .summary-status{padding:7px 12px;border-radius:8px;background:#eaf5ef;color:#26715a;font-size:12px;line-height:1.5}
+    .summary-status[data-state="pending"]{background:#fcf4e3;color:#856327}
+    .summary-status[data-state="empty"]{background:#f2f5f3;color:#687b71}
+    .summary-scroll{max-width:100%;overflow-x:auto;border:1px solid #dce6e0;border-radius:12px;scrollbar-width:thin;scrollbar-color:#b5c8bc #f2f6f3}
+    .summary-scroll:focus-visible{outline:2px solid #7e9b64;outline-offset:3px}
+    .summary-table{width:100%;min-width:840px;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;color:#29483e}
+    .summary-table th,.summary-table td{padding:16px 12px;text-align:right;border-bottom:1px solid #e1eae4;vertical-align:middle}
+    .summary-table thead th{background:#f4f8f6;color:#617c6e;font-size:12px;font-weight:600;line-height:1.6}
+    .summary-table th:first-child{text-align:left;min-width:90px}
+    .summary-table thead th:last-child{min-width:150px}
+    .summary-table th small{display:block;font-size:11px;font-weight:400}
+    .summary-table tbody th{font-size:14px;font-weight:600;color:#285748;white-space:nowrap}
+    .summary-table td{font-size:14px;white-space:nowrap;letter-spacing:-.2px}
+    .summary-table .currency{font-size:11px;color:inherit;margin-left:3px}
+    .summary-table .summary-profit,.summary-table .positive{color:#14765a}
+    .summary-table .negative{color:#b24e3d}
+    .summary-table tfoot th,.summary-table tfoot td{background:#edf7f1;border-top:1px solid #cfe2d5;border-bottom:0;font-weight:700;font-size:15px}
+    .summary-table tbody tr:last-child>*{border-bottom:0}
+    .summary-table tr>:first-child{position:sticky;left:0;z-index:1;background:#fff;border-right:1px solid #e1eae4}
+    .summary-table thead tr>:first-child{background:#f4f8f6}
+    .summary-table tfoot tr>:first-child{background:#edf7f1}
+    .summary-caption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;color:#748579;font-size:11px}
+    .summary-caption p{margin:0}
+    .summary-caption .status-win{color:#14765a}.summary-caption .status-loss{color:#b24e3d}
+    .summary-scroll-hint{display:none;margin:0 0 10px;font-size:11px;color:#748579}
+    .category-details{margin-top:14px;border:1px solid #dbe5df;border-radius:12px;background:#fff;overflow:hidden}
+    .category-details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;cursor:pointer;list-style:none;min-height:62px;color:#294e3e;font-size:14px;font-weight:600;user-select:none}
+    .category-details>summary::-webkit-details-marker{display:none}
+    .category-details>summary svg{transition:transform .18s;width:20px;height:20px}
+    .category-details>summary small{display:block;margin-top:3px;font-size:11px;color:#7d8c80;font-weight:400}
+    .category-details[open]>summary{border-bottom:1px solid #e1eae4;background:#f7faf8}
+    .category-details[open]>summary svg{transform:rotate(180deg)}
+    .category-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;padding:0 22px 6px}
+    .category-card-grid .result-card{margin:0;padding:22px 0 18px}
+    @media(max-width:1180px){.summary-panel{padding:20px}.summary-heading h3{font-size:21px}.summary-scroll-hint{display:block}}
+    @media(max-width:760px){.summary-panel{padding:20px}.summary-heading h3{font-size:22px}.summary-table{min-width:860px}.summary-table th,.summary-table td{padding:16px 14px}}
+    @media(max-width:580px){
+      .summary-panel{padding:18px 14px;border-radius:14px}.summary-heading{gap:10px;margin-bottom:16px}.summary-heading h3{font-size:21px}
+      .summary-status{font-size:11px;padding:6px 9px;max-width:48%;text-align:center}
+      .summary-scroll{border-radius:10px}.summary-table{min-width:820px}.summary-table th,.summary-table td{padding:15px 12px}
+      .summary-table tr>:first-child{min-width:82px}.summary-table tbody th{font-size:13px}.summary-table td{font-size:14px}
+      .summary-caption{font-size:11px;line-height:1.7}.category-details>summary{padding:16px;font-size:14px}.category-details>summary small{font-size:11px;line-height:1.7}
+      .category-card-grid{grid-template-columns:minmax(0,1fr);padding:0 16px 4px}.category-card-grid .result-card h3{font-size:15px}
+      .tabs{flex-wrap:wrap;justify-content:flex-start}.filter{min-height:40px;flex:1 0 auto}.detail-actions{flex-wrap:wrap;gap:8px 18px}.action-btn{min-height:40px}
+      .auto-toggle{font-size:12px;min-height:44px;max-width:100%}.auto-meta{font-size:12px}.auto-status{font-size:13px}
+      .result-badge{font-size:10px}.result-heading h2{font-size:13px}.result-footnote{font-size:11px}
+      .details-panel{scroll-margin-bottom:90px}.toast{max-width:calc(100vw - 28px);white-space:normal}
+    }
   </style>
 </head>
 <body>
@@ -838,6 +891,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     'use strict';
     const $ = id => document.getElementById(id);
     let region = 'central', current = Calculator.parse(''), filter = 'all', toastTimer;
+    let categoryDetailsOpen = false;
     let winCounts = new Map();
     // Each region owns its message, parsed bets and win selections for this session.
     const regionalData = Object.fromEntries(['central', 'north'].map(key => [key, {
@@ -1056,46 +1110,44 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     function renderCards() {
       const results = Calculator.calculate(current.sums, region);
-      const settings = [ ['total', 'Tổng cộng chung', 'TỔNG QUAN', 'i-sum'], ['dd', 'Đầu đuôi', 'DD', 'i-arrows'], ['lo', 'Lô', 'LÔ', 'i-grid'], ['da', 'Đá', 'ĐÁ', 'i-link'], ['cheo', 'Chéo 3', 'CHÉO 3', 'i-link'], ['cheo4', 'Chéo 4', 'CHÉO 4', 'i-link'], ['three', '3 chân', '3+', 'i-grid'] ];
-      $('cards').innerHTML = settings.map(([key, name, tag, icon]) => {
-        const data = results[key] || { initial: 0, payable: 0, profit: 0 }, total = key === 'total', prefix = total ? 'Tổng tiền' : 'Tiền';
-        const count = total ? current.entries.length : current.entries.filter(entry => entry.category === key).length;
-        const winningHtml = total ? `
-          <div class="winning-summary-box">
-            <div class="winning-box-title">ĐỐI SOÁT TRÚNG THƯỞNG</div>
-            <div class="winning-box-grid">
-              <div class="winning-sub-box">
-                <div class="winning-sub-title">Tổng tiền trúng (<span id="win-badge-count">0</span> mục)</div>
-                <div class="winning-sub-val" id="win-total-val">0 <span class="currency">VNĐ</span></div>
-              </div>
-              <div class="winning-sub-box" id="net-result-box">
-                <div class="winning-sub-title">Kết quả (Trúng − Trả cái)</div>
-                <div class="winning-sub-val" id="net-result-val">0 <span class="currency">VNĐ</span></div>
-                <div class="winning-sub-status status-neutral" id="net-result-status">Chưa có số trúng</div>
-              </div>
-            </div>
-          </div>
-        ` : '';
-        const totalPoints = key === 'dd'
+      const settings = [ ['lo', 'Lô', 'LÔ', 'i-grid'], ['dd', 'Đầu đuôi', 'DD', 'i-arrows'], ['da', 'Đá', 'ĐÁ', 'i-link'], ['three', '3 chân', '3+', 'i-grid'], ['cheo', 'Chéo 3', 'CHÉO 3', 'i-link'], ['cheo4', 'Chéo 4', 'CHÉO 4', 'i-link'] ];
+      const points = key => key === 'dd'
           ? ((current.sums.dd || 0) + (current.sums.dau || 0) + (current.sums.duoi || 0))
           : (current.sums[key] || 0);
-        const categoryWin = key === 'da' || key.startsWith('cheo')
-          ? `<tr><th scope="row">Tiền trúng</th><td ${key === 'da' ? 'id="win-da-val"' : key === 'cheo4' ? 'id="win-cheo4-val"' : 'id="win-cheo-val"'}>${moneyHtml(0)}</td></tr>` : '';
-        const crossNote = key === 'cheo' ? '<p class="category-total">Xác ×6, đủ 3 số trúng ×3 điểm nhập. Nhận cả chéo 4 trúng 3 số; chỉ tính tiền trúng, không thu thêm xác và không cộng trùng Đá.</p>' : key === 'cheo4' ? '<p class="category-total">Xác ×12. Trúng 2 số vào Đá (×1), 3 số vào Chéo 3 (×3), đủ 4 số vào Chéo 4 (×4) và tắt trúng Chéo 3, Đá cùng bộ.</p>' : '';
-        return `<article class="panel result-card ${key}" aria-label="Bảng ${name}"><div class="card-top"><div class="card-heading"><span class="category-icon"><svg aria-hidden="true"><use href="#${icon}"/></svg></span><h3>${name}</h3></div><span class="category-tag">${tag}</span></div><table class="money-table" aria-label="Kết quả ${name}"><tbody><tr><th scope="row">${prefix} xác</th><td>${moneyHtml(data.initial)}</td></tr><tr><th scope="row">${prefix} phải trả cho cái</th><td>${moneyHtml(data.payable)}</td></tr><tr class="profit"><th scope="row">${prefix} lời</th><td>${moneyHtml(data.profit)}</td></tr>${categoryWin}</tbody></table>${winningHtml}<div class="category-total">${total ? `${numberFormat(count)} mục · 6 thể loại` : `${numberFormat(totalPoints)} ${key === 'dd' ? 'giá trị nhập' : 'điểm'} · ${numberFormat(count)} mục`}</div>${crossNote}</article>`;
+      const rows = settings.map(([key, name]) => {
+        const data = results[key] || { initial: 0, payable: 0, profit: 0 };
+        return `<tr data-category="${key}"><th scope="row">${name}</th><td>${numberFormat(points(key))}</td><td>${moneyHtml(data.initial)}</td><td>${moneyHtml(data.payable)}</td><td class="summary-profit">${moneyHtml(data.profit)}</td><td id="win-${key}-val">${moneyHtml(0)}</td><td id="net-${key}-val">${moneyHtml(0)}</td></tr>`;
       }).join('');
+      const details = settings.map(([key, name, tag, icon]) => {
+        const data = results[key] || { initial: 0, payable: 0, profit: 0 };
+        const count = current.entries.filter(entry => entry.category === key).length;
+        const crossNote = key === 'cheo' ? '<p class="category-total">Xác ×6, đủ 3 số trúng ×3 điểm nhập. Nhận cả chéo 4 trúng 3 số; chỉ tính tiền trúng, không thu thêm xác và không cộng trùng Đá.</p>' : key === 'cheo4' ? '<p class="category-total">Xác ×12. Trúng 2 số vào Đá (×1), 3 số vào Chéo 3 (×3), đủ 4 số vào Chéo 4 (×4) và tắt trúng Chéo 3, Đá cùng bộ.</p>' : '';
+        return `<article class="panel result-card ${key}" aria-label="Bảng ${name}"><div class="card-top"><div class="card-heading"><span class="category-icon"><svg aria-hidden="true"><use href="#${icon}"/></svg></span><h3>${name}</h3></div><span class="category-tag">${tag}</span></div><table class="money-table" aria-label="Kết quả ${name}"><tbody><tr><th scope="row">Tiền xác</th><td>${moneyHtml(data.initial)}</td></tr><tr><th scope="row">Tiền phải trả cho cái</th><td>${moneyHtml(data.payable)}</td></tr><tr class="profit"><th scope="row">Tiền lời</th><td>${moneyHtml(data.profit)}</td></tr><tr><th scope="row">Tiền trúng</th><td id="detail-win-${key}-val">${moneyHtml(0)}</td></tr></tbody></table><div class="category-total">${numberFormat(points(key))} ${key === 'dd' ? 'giá trị nhập' : 'điểm'} · ${numberFormat(count)} mục</div>${crossNote}</article>`;
+      }).join('');
+      $('cards').innerHTML = `<section class="summary-panel" aria-labelledby="region-summary-heading">
+        <div class="summary-heading"><h3 id="region-summary-heading">${Calculator.regions[region].name}</h3><span class="summary-status" id="summary-status" data-state="empty">Chưa có dữ liệu</span></div>
+        <p class="summary-scroll-hint">Vuốt ngang để xem đủ 7 cột ↔</p>
+        <div class="summary-scroll" role="region" aria-label="Bảng tổng kết theo loại, cuộn ngang để xem thêm" tabindex="0"><table class="summary-table" aria-label="Tổng kết ${Calculator.regions[region].name} (VNĐ)">
+          <thead><tr><th scope="col">Loại</th><th scope="col">Điểm</th><th scope="col">Tiền xác</th><th scope="col">Tiền trả<br>cho cái</th><th scope="col">Tiền lời</th><th scope="col">Tiền trúng</th><th scope="col">Kết quả<small>(Trúng − Trả cái)</small></th></tr></thead>
+          <tbody>${rows}</tbody>
+          <tfoot><tr><th scope="row">Tổng cộng</th><td>${numberFormat(settings.reduce((sum, [key]) => sum + points(key), 0))}</td><td>${moneyHtml(results.total.initial)}</td><td>${moneyHtml(results.total.payable)}</td><td class="summary-profit">${moneyHtml(results.total.profit)}</td><td id="win-total-val">${moneyHtml(0)}</td><td id="net-result-val">${moneyHtml(0)}</td></tr></tfoot>
+        </table></div>
+        <div class="summary-caption"><p>${numberFormat(current.entries.length)} mục · 6 thể loại · <span id="win-badge-count">0</span> mục trúng</p><p id="net-result-status" role="status">Chưa có dữ liệu</p></div>
+      </section>
+      <details class="category-details" id="category-details"${categoryDetailsOpen ? ' open' : ''}><summary><span>Chi tiết theo thể loại<small>Lô, đầu đuôi, đá, 3 chân, chéo 3, chéo 4</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="category-card-grid">${details}</div></details>`;
     }
+    $('cards').addEventListener('toggle', event => {
+      if (event.target.id === 'category-details') categoryDetailsOpen = event.target.open;
+    }, true);
     function updateWinningsUI() {
       const results = Calculator.calculate(current.sums, region);
       const payable = results.total.payable;
       const totalWin = Calculator.calculateWinnings(current.entries, winCounts, region);
       const effectiveWins = Calculator.resolveWins(current.entries, winCounts);
-      for (const category of ['da', 'cheo', 'cheo4']) {
-        let amount = 0;
-        for (const [index, times] of effectiveWins) {
-          if (current.entries[index].category === category) amount += Calculator.getWinAmount(current.entries[index], region, times);
-        }
-        $(category === 'da' ? 'win-da-val' : category === 'cheo4' ? 'win-cheo4-val' : 'win-cheo-val').innerHTML = moneyHtml(amount);
+      const categoryWinnings = { lo: 0, dd: 0, da: 0, three: 0, cheo: 0, cheo4: 0 };
+      for (const [index, times] of effectiveWins) {
+        const entry = current.entries[index];
+        categoryWinnings[entry.category] += Calculator.getWinAmount(entry, region, times);
       }
       const net = totalWin - payable;
       let wonItems = 0;
@@ -1116,6 +1168,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       const unmatched = current.entries.some((entry, index) => entry.category === 'three' && entry.number.length !== 3 && entry.value > 0 && !autoState.manual.has(index));
       const pending = Boolean($('auto-enabled').checked && current.entries.length && (!readyToMatch() || unmatched));
+      for (const [category, amount] of Object.entries(categoryWinnings)) {
+        const hasManual = current.entries.some((entry, index) => entry.category === category && autoState.manual.has(index));
+        $(`win-${category}-val`).innerHTML = pending && !hasManual && !amount ? '—' : moneyHtml(amount);
+        $(`detail-win-${category}-val`).innerHTML = $(`win-${category}-val`).innerHTML;
+        const categoryNet = amount - (results[category]?.payable || 0);
+        $(`net-${category}-val`).innerHTML = pending ? '—' : moneyHtml(categoryNet);
+        $(`net-${category}-val`).className = pending ? '' : categoryNet > 0 ? 'positive' : categoryNet < 0 ? 'negative' : '';
+      }
+      $('summary-status').dataset.state = pending ? 'pending' : current.entries.length ? 'ready' : 'empty';
+      $('summary-status').textContent = !current.entries.length ? 'Chưa có dữ liệu' : pending ? 'Chờ đối chiếu' : autoState.manual.size ? 'Đã nhập trúng tay' : readyToMatch() && $('auto-enabled').checked ? 'Đã đối chiếu' : 'Đã tính toán';
+      $('net-result-val').className = pending ? '' : net > 0 ? 'positive' : net < 0 ? 'negative' : '';
       regionalData[region].summary = { ...results.total, winnings: totalWin, net, count: current.entries.length, pending };
       renderCombinedSummary();
       if (pending) {

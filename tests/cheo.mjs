@@ -25,6 +25,9 @@ function createUI(html, extra = {}) {
     addEventListener(type, handler) { this.handlers[type] = handler; }
   });
   const nodes = new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(match => [match[1], element()]));
+  for (const category of ['lo', 'dd', 'da', 'three', 'cheo', 'cheo4']) {
+    for (const prefix of ['win', 'detail-win', 'net']) nodes.set(`${prefix}-${category}-val`, element());
+  }
   const regions = ['central', 'north'].map(region => element({ region }));
   const filters = ['all', 'dd', 'lo', 'da', 'cheo', 'cheo4', 'three'].map(filter => element({ filter }));
   const document = {
@@ -56,6 +59,57 @@ for (const file of ['../index.html', '../dist/index.html']) {
   const context = vm.createContext({});
   vm.runInContext(html.match(/<script id="calculator-engine">([\s\S]*?)<\/script>/)[1] + '\nthis.engine = Calculator;', context);
   const { parse, calculate, getWinAmount, calculateWinnings, detectWins, resolveWins } = context.engine;
+
+  test(`${file}: overview updates every category and total when wins are edited`, () => {
+    const ui = createUI(html);
+    for (const [message, category, index, win, net] of [
+      ['07 lo 2', 'lo', 0, 140_000, 114_000],
+      ['08 dd 3', 'dd', 0, 210_000, 205_740],
+      ['24-42 đá 4', 'da', 0, 2_000_000, 1_904_000],
+      ['091 lo 5', 'three', 0, 2_500_000, 2_440_000],
+      ['45-54-65 chéo 1', 'cheo', 3, 1_500_000, 1_428_000],
+      ['15-51-20-02 chéo 2', 'cheo4', 6, 4_000_000, 3_712_000]
+    ]) {
+      ui.calculate(message);
+      ui.win(index, 1);
+      assert.equal(ui.amount(`win-${category}-val`), win, category);
+      assert.equal(ui.amount(`detail-win-${category}-val`), win, category);
+      assert.equal(ui.amount(`net-${category}-val`), net, category);
+      assert.equal(ui.amount('win-total-val'), win, category);
+      assert.equal(ui.amount('net-result-val'), net, category);
+      ui.click('clear');
+    }
+  });
+
+  test(`${file}: category details start collapsed and keep the chosen state after recalculation`, () => {
+    const ui = createUI(html);
+    const detailsTag = () => ui.nodes.get('cards').innerHTML.match(/<details class="category-details"[^>]*>/)[0];
+    assert.doesNotMatch(detailsTag(), /\sopen(?:\s|>)/);
+    ui.nodes.get('cards').handlers.toggle({ target: { id: 'category-details', open: true } });
+    ui.calculate('07 lo 2');
+    assert.match(detailsTag(), /\sopen>/);
+    ui.win(0, 1);
+    assert.match(detailsTag(), /\sopen>/);
+    ui.nodes.get('cards').handlers.toggle({ target: { id: 'category-details', open: false } });
+    ui.calculate('08 dd 3');
+    assert.doesNotMatch(detailsTag(), /\sopen(?:\s|>)/);
+  });
+
+  test(`${file}: pending overview keeps unknown results separate from manual wins`, () => {
+    const ui = createUI(html);
+    ui.nodes.get('auto-enabled').checked = true;
+    ui.calculate('07 lo 2');
+    assert.equal(ui.nodes.get('win-lo-val').innerHTML, '—');
+    assert.equal(ui.nodes.get('net-lo-val').innerHTML, '—');
+    assert.equal(ui.nodes.get('net-result-val').innerHTML, '—');
+    assert.equal(ui.nodes.get('summary-status').dataset.state, 'pending');
+    ui.win(0, 1);
+    assert.equal(ui.amount('win-lo-val'), 140_000);
+    assert.equal(ui.nodes.get('net-lo-val').innerHTML, '—');
+    ui.win(0, 0);
+    assert.equal(ui.amount('win-lo-val'), 0);
+    assert.equal(ui.nodes.get('net-result-val').innerHTML, '—');
+  });
 
   test(`${file}: known Vietnamese keyword typos match canonical bets without changing numbers or stakes`, () => {
     for (const region of ['central', 'north']) {

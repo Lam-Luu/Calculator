@@ -50,7 +50,9 @@ Lịch đài miền Trung trong `CENTRAL_STATIONS` của `server.py` quy định
 - Nhập trúng tay ở dòng Chéo hoặc chọn đủ các cặp (ba cặp với chéo 3, sáu cặp với chéo 4) cũng chỉ tính Chéo một lần. Các dòng đá nhập riêng vẫn độc lập. Điểm quy đổi và điểm trúng được ghi riêng trong chi tiết.
 - Chéo nhận 3 hoặc 4 số khác nhau, mỗi số hai chữ số. Nhóm thiếu số, thừa số, lặp số, số dài hoặc vượt giới hạn sẽ có cảnh báo.
 - Từ khóa nhận lỗi dấu và một số lỗi gõ phổ biến: `chéoo`, `chéu`, `cheeo`, `đáa`, `lôo`, `đầu đui`. Bộ nhận dạng chỉ sửa từ khóa đã biết; giữ nguyên số đánh và số điểm, không đoán từ lạ.
-- Trên điện thoại, các ô kết quả và bảng tổng hai miền chuyển thành một cột; bảng chi tiết cuộn ngang trong khung, không làm tràn chiều rộng trang.
+- Bảng kết quả theo miền có 7 cột: loại, điểm, tiền xác, tiền trả cho cái, tiền lời, tiền trúng và kết quả (Trúng − Trả cái), cùng hàng tổng cộng. Khi đang chờ kết quả, tiền trúng chưa xác định và kết quả hiển thị dấu —.
+- Các ô chi tiết theo thể loại nằm trong một khung thu gọn; bấm mũi tên để mở hoặc đóng. Trạng thái mở được giữ khi tính lại và cập nhật số trúng.
+- Trên điện thoại, bảng kết quả cuộn ngang trong khung và giữ cột loại khi cuộn; chi tiết theo thể loại và bảng tổng hai miền chuyển thành một cột, không làm tràn chiều rộng trang.
 
 ## Kiểm tra
 
