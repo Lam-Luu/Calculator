@@ -60,6 +60,21 @@ for (const file of ['../index.html', '../dist/index.html']) {
   vm.runInContext(html.match(/<script id="calculator-engine">([\s\S]*?)<\/script>/)[1] + '\nthis.engine = Calculator;', context);
   const { parse, calculate, getWinAmount, calculateWinnings, detectWins, resolveWins } = context.engine;
 
+  test(`${file}: range input reaches the overview, details and editable wins in both regions`, () => {
+    const ui = createUI(html);
+    for (const [region, win, net] of [['central', 700_000, -10_000], ['north', 800_000, -1_225_000]]) {
+      ui.switchRegion(region);
+      ui.calculate('30 DEN 79 DD 10N');
+      assert.equal(ui.nodes.get('warnings').hidden, true);
+      assert.equal(ui.rows().length, 100);
+      assert.match(ui.nodes.get('entry-count').textContent, /^100 /);
+      ui.win(98, 1);
+      assert.equal(ui.amount('win-dd-val'), win);
+      assert.equal(ui.amount('net-dd-val'), net);
+      assert.equal(ui.amount('net-result-val'), net);
+    }
+  });
+
   test(`${file}: overview updates every category and total when wins are edited`, () => {
     const ui = createUI(html);
     for (const [message, category, index, win, net] of [

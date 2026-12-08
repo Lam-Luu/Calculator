@@ -362,7 +362,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="actions"><button id="calculate" class="button primary" type="button"><svg aria-hidden="true"><use href="#i-calc"/></svg>Tính Toán</button><button id="clear" class="button secondary" type="button" title="Xóa nội dung và toàn bộ số lần trúng"><svg aria-hidden="true"><use href="#i-trash"/></svg>Xóa Dữ Liệu</button></div>
         <p class="keyboard-hint"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> để tính nhanh</p>
         <div class="status-line" id="status" role="status" aria-live="polite">Sẵn sàng tính toán.</div>
-        <details class="syntax" id="guide"><summary>Hướng dẫn nhập tin nhắn <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Cấu trúc: danh sách số → thể loại → giá trị</p><div class="example"><code>07 lo 30 dd 140</code><span>Một số, nhiều thể loại</span></div><div class="example"><code>88-39-79 dd 10</code><span>Mỗi số nhận 10</span></div><div class="example"><code>45 đầu 10 đuôi 40</code><span>Đầu 10 · Đuôi 40</span></div><div class="example"><code>24-42 da 2</code><span id="stone-example">Cả cặp 2 điểm, trúng tính 2 điểm</span></div><div class="example"><code>45-54-65 chéo 10</code><span>3 cặp · xác 60 điểm · đủ 3 số trúng 30 điểm</span></div><div class="example"><code>15-51-20-02 chéo 2</code><span>Xác 24 điểm · trúng 2: Đá · 3: Chéo 3 · 4: Chéo 4</span></div><div class="example example-three"><code>091-190 lo 10</code><span>3 chân · mỗi số 10</span></div><div class="aliases"><strong>Đầu đuôi:</strong> dd, đầu đuôi, đầu ... đuôi ...<br><strong>Lô:</strong> lo, lô &nbsp; · &nbsp; <strong>Đá:</strong> da, đá &nbsp; · &nbsp; <strong>Chéo:</strong> cheo, chéo<br>Số 2 chữ số: đầu đuôi, đầu/đuôi, lô, đá. Số từ 3 chữ số trở lên + lo: 3 chân. Điểm thập phân dùng dấu chấm. Nhận lỗi dấu và lỗi gõ từ khóa như chéoo, chéu, đáa, lôo, đầu đui; số và điểm được giữ nguyên.</div><p id="region-description" class="region-description" aria-live="polite"></p></details>
+        <details class="syntax" id="guide"><summary>Hướng dẫn nhập tin nhắn <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Cấu trúc: danh sách số → thể loại → giá trị</p><div class="example"><code>07 lo 30 dd 140</code><span>Một số, nhiều thể loại</span></div><div class="example"><code>30 DEN 79 DD 10N</code><span>50 số · đầu và đuôi, mỗi bên 10 nghìn</span></div><div class="example"><code>00 kéo đến 09 lo 2</code><span>00–09 · mỗi số lô 2 điểm</span></div><div class="example"><code>88-39-79 dd 10</code><span>Mỗi số nhận 10</span></div><div class="example"><code>45 đầu 10 đuôi 40</code><span>Đầu 10 · Đuôi 40</span></div><div class="example"><code>24-42 da 2</code><span id="stone-example">Cả cặp 2 điểm, trúng tính 2 điểm</span></div><div class="example"><code>45-54-65 chéo 10</code><span>3 cặp · xác 60 điểm · đủ 3 số trúng 30 điểm</span></div><div class="example"><code>15-51-20-02 chéo 2</code><span>Xác 24 điểm · trúng 2: Đá · 3: Chéo 3 · 4: Chéo 4</span></div><div class="example example-three"><code>091-190 lo 10</code><span>3 chân · mỗi số 10</span></div><div class="aliases"><strong>Dãy số:</strong> DEN / KEO, từ 00 đến 99, tính cả hai đầu. Viết liền được: 30den79dd10n. N/n là nghìn cho đầu/đuôi.<br><strong>Đầu đuôi:</strong> dd, đầu đuôi, đầu ... đuôi ...<br><strong>Lô:</strong> lo, lô &nbsp; · &nbsp; <strong>Đá:</strong> da, đá &nbsp; · &nbsp; <strong>Chéo:</strong> cheo, chéo<br>Số 2 chữ số: đầu đuôi, đầu/đuôi, lô, đá. Số từ 3 chữ số trở lên + lo: 3 chân. Điểm thập phân dùng dấu chấm. Nhận lỗi dấu và lỗi gõ từ khóa như chéoo, chéu, đáa, lôo, đầu đui; số và điểm được giữ nguyên.</div><p id="region-description" class="region-description" aria-live="polite"></p></details>
       </section>
       <section id="results" aria-labelledby="results-heading"><div class="result-heading"><h2 id="results-heading">Kết quả tính toán</h2><span class="result-badge" id="result-badge"><span class="dot"></span>Chưa có dữ liệu</span></div><div id="warnings" class="notice" role="status" hidden></div><div class="cards" id="cards" aria-live="polite" aria-atomic="true"></div><p class="result-footnote"><svg aria-hidden="true"><use href="#i-info"/></svg>Tiền được làm tròn đến đồng tại mỗi thể loại. Tổng cộng bằng tổng các bảng đã làm tròn.</p></section>
     </div>
@@ -456,6 +456,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       };
       const keywordPattern = Object.keys(keywordAliases).sort((a, b) => b.length - a.length)
         .map(word => [...word].map(letter => letter === ' ' ? '\\s+' : letterVariants[letter] || letter).join('')).join('|');
+      const rangeWords = ['keo den', 'keo', 'den'];
+      const rangePattern = rangeWords.map(word => [...word]
+        .map(letter => letter === ' ' ? '\\s*' : letterVariants[letter] || letter).join('')).join('|');
       function parse(input, region = 'central') {
         getRegion(region);
         const text = String(input).normalize('NFC');
@@ -463,28 +466,77 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const sums = { dd: 0, lo: 0, da: 0, three: 0 };
         if (text.length > 100000) return { entries, sums, warnings: [{line: 1, fragment: '', message: 'Tin nhắn vượt quá 100.000 ký tự.'}] };
         // Allow digits beside keywords, but keep letters/marks out of word boundaries.
-        const lexer = new RegExp('(?<![\\p{L}\\p{M}_])(?:' + keywordPattern + ')(?![\\p{L}\\p{M}_])|\\d+(?:\\.\\d+)?|[\\s,;:|\\-–—]+|[^\\s\\d,;:|\\-–—]+', 'giu');
+        const lexer = new RegExp('(?<![\\p{L}\\p{M}_])(?:' + keywordPattern + '|' + rangePattern + '|n)(?![\\p{L}\\p{M}_])|\\d+(?:\\.\\d+)?|[\\s,;:|\\-–—]+|[^\\s\\d,;:|\\-–—]+', 'giu');
         let match;
         while ((match = lexer.exec(text))) {
           const value = match[0];
           if (/^[\s,;:|\-–—]+$/u.test(value)) continue;
           const plain = value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ');
           const category = Object.hasOwn(keywordAliases, plain) ? keywordAliases[plain] : undefined;
-          tokens.push({ type: category ? 'key' : /^\d+(?:\.\d+)?$/.test(value) ? 'number' : 'unknown', category, value, start: match.index, end: lexer.lastIndex });
+          const type = category ? 'key' : ['den', 'keo', 'keoden'].includes(plain.replace(/\s/g, '')) ? 'range'
+            : /^n$/i.test(value) ? 'unit' : /^\d+(?:\.\d+)?$/.test(value) ? 'number' : 'unknown';
+          tokens.push({ type, category, value, start: match.index, end: lexer.lastIndex });
+        }
+        // N means nghìn for DD and its separate đầu/đuôi amounts; values already use that unit.
+        for (let index = 2; index < tokens.length; index++) {
+          const unit = tokens[index], amount = tokens[index - 1], key = tokens[index - 2];
+          if (unit.type === 'unit' && amount.type === 'number' && ['dd', 'dau', 'duoi'].includes(key.category)
+              && /^[ \t]*$/.test(text.slice(amount.end, unit.start))) {
+            tokens.splice(index--, 1);
+          }
         }
         const warn = (token, message) => warnings.push({ line: text.slice(0, token.start).split('\n').length, fragment: token.value.slice(0, 45), message });
         let activeNumbers = [], i = 0;
         while (i < tokens.length) {
           const token = tokens[i];
-          if (token.type === 'unknown') { warn(token, 'Không nhận diện được nội dung này.'); activeNumbers = []; i++; continue; }
+          if (token.type === 'unknown' || token.type === 'unit') { warn(token, 'Không nhận diện được nội dung này.'); activeNumbers = []; i++; continue; }
+          if (token.type === 'range') {
+            warn(token, 'Dãy DEN/KEO thiếu số bắt đầu hợp lệ.');
+            activeNumbers = [];
+            // Discard the incomplete range rather than calculating its final number on its own.
+            do { i++; } while (i < tokens.length && ['range', 'number'].includes(tokens[i].type)
+              && !/[\r\n]/.test(text.slice(tokens[i - 1].end, tokens[i].start)));
+            continue;
+          }
           if (token.type === 'number') {
             const group = [];
-            while (i < tokens.length && tokens[i].type === 'number') group.push(tokens[i++]);
-            if (group.some(t => !/^\d{2,}$/.test(t.value))) {
+            let invalidRange = false, hasRange = false;
+            while (i < tokens.length && ['number', 'range'].includes(tokens[i].type)) {
+              // An unfinished range must not borrow a fresh number list from the next line.
+              if (hasRange && /[\r\n]/.test(text.slice(tokens[i - 1].end, tokens[i].start))) break;
+              const start = tokens[i++];
+              if (start.type === 'range') {
+                warn(start, 'Dãy DEN/KEO phải có đúng số bắt đầu và số kết thúc.');
+                invalidRange = true; hasRange = true; continue;
+              }
+              if (tokens[i]?.type !== 'range') { group.push(start); continue; }
+              const operator = tokens[i++], end = tokens[i];
+              hasRange = true;
+              if (!end || end.type !== 'number' || /[\r\n]/.test(text.slice(operator.end, end.start))) {
+                warn(operator, 'Dãy DEN/KEO thiếu số kết thúc.');
+                invalidRange = true; continue;
+              }
+              i++;
+              if (!/^\d{1,2}$/.test(start.value) || !/^\d{1,2}$/.test(end.value)
+                  || /[-–—]/.test(text.slice(operator.end, end.start))) {
+                warn(operator, 'Dãy DEN/KEO chỉ nhận số nguyên từ 00 đến 99.');
+                invalidRange = true; continue;
+              }
+              if (Number(start.value) > Number(end.value)) {
+                warn(operator, 'Dãy DEN/KEO phải tăng dần; số bắt đầu không được lớn hơn số kết thúc.');
+                invalidRange = true; continue;
+              }
+              for (let number = Number(start.value); number <= Number(end.value); number++) {
+                group.push({ ...start, value: String(number).padStart(2, '0') });
+              }
+            }
+            if (invalidRange) {
+              activeNumbers = [];
+            } else if (group.some(t => !/^\d{2,}$/.test(t.value))) {
               warn(group[0], 'Danh sách số cần ít nhất 2 chữ số; số từ 3 chữ số trở lên dùng cho bảng 3 chân với từ khóa lo.'); activeNumbers = [];
             } else activeNumbers = group;
             if (i === tokens.length || tokens[i].type !== 'key') {
-              warn(group[0], 'Danh sách số thiếu thể loại và giá trị.'); activeNumbers = [];
+              warn(token, 'Danh sách số thiếu thể loại và giá trị.'); activeNumbers = [];
             }
             continue;
           }

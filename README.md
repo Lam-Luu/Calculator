@@ -54,10 +54,20 @@ Lịch đài miền Trung trong `CENTRAL_STATIONS` của `server.py` quy định
 - Các ô chi tiết theo thể loại nằm trong một khung thu gọn; bấm mũi tên để mở hoặc đóng. Trạng thái mở được giữ khi tính lại và cập nhật số trúng.
 - Trên điện thoại, bảng kết quả cuộn ngang trong khung và giữ cột loại khi cuộn; chi tiết theo thể loại và bảng tổng hai miền chuyển thành một cột, không làm tràn chiều rộng trang.
 
+## Dãy số DEN / KEO
+
+- `30 DEN 79 DD 10N`, `30 KEO 79 DD 10N` hoặc `30den79dd10n`: mở dãy 30 đến 79, gồm cả hai đầu (50 số). Mỗi số nhận đầu 10 nghìn và đuôi 10 nghìn.
+- Nhận `den`, `đến`, `keo`, `kéo`, `keo den`, `kéo đến`, không phân biệt hoa/thường; có thể viết liền.
+- Chỉ mở dãy tăng dần từ 00 đến 99. `0 den 9 lo 2` tạo 00, 01, …, 09, mỗi số lô 2 điểm. Giữ số 0 đầu; không tự đảo dãy ngược hoặc vòng qua 99.
+- `30 den 39 lo 2 dd 10` dùng chung dãy cho cả lô và đầu đuôi. Các số trùng trong danh sách hoặc lần nhập riêng vẫn được cộng tiền riêng.
+- `N/n` sau giá trị đầu đuôi, đầu hoặc đuôi là nghìn, tương đương đơn vị nhập hiện tại: `DD 10N` = `DD 10`, `đầu 10N đuôi 20N` = `đầu 10 đuôi 20`.
+- `30-79 đá 10` vẫn là một cặp đá. Chỉ từ khóa DEN/KEO mới mở dãy.
+- Dãy thiếu số, thiếu thể loại/giá trị, ngược hoặc vượt phạm vi có cảnh báo; không lấy riêng số cuối để tính. Dãy chưa có thể loại không được ghép với danh sách số mới ở dòng kế tiếp.
+
 ## Kiểm tra
 
 ```powershell
-node --test tests/central-dd.mjs tests/cheo.mjs
+node --test tests/central-dd.mjs tests/cheo.mjs tests/ranges.mjs
 python -m unittest -v test_server.py
 ```
 
